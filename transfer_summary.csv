@@ -1,0 +1,13 @@
+model,coach,mean,lo,hi
+M1 two-state,"RL coach, M1 only",0.1,-2.4,4.3
+M1 two-state,"RL coach, M1+M2+M3",2.5,-0.8,8.5
+M1 two-state,"RL coach, other 3 models",-2.2,-2.5,-1.6
+M2 one-state,"RL coach, M1 only",-0.9,-2.9,3.3
+M2 one-state,"RL coach, M1+M2+M3",1.0,-1.9,6.7
+M2 one-state,"RL coach, other 3 models",-1.2,-1.9,0.3
+M3 reliance,"RL coach, M1 only",-1.8,-3.1,1.1
+M3 reliance,"RL coach, M1+M2+M3",-0.8,-2.9,3.3
+M3 reliance,"RL coach, other 3 models",-2.5,-2.5,-2.5
+M4 learns from demonstrations,"RL coach, M1 only",29.9,27.5,33.3
+M4 learns from demonstrations,"RL coach, M1+M2+M3",33.0,29.9,38.6
+M4 learns from demonstrations,"RL coach, other 3 models",33.7,32.8,34.6

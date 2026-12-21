@@ -1,0 +1,70 @@
+# Can a robot coach trained on simulated humans be trusted on a different kind of learner?
+
+A simulation study of shared control under delay
+
+Vishwamin Patha, December 2026. Simulation only; no human participants. Code: this repository.
+
+## 1. Question
+
+A robot that corrects your movements can make you look skilled while you practise without making you skilled. Coaches that decide how much to help are often trained or designed using a mathematical model of the learner, but real people may not learn that way.
+
+**Research question.** If a reinforcement learning (RL) coach is trained to maximize a learner's unaided skill one week later, does it still work on a learner who learns by a different mechanism than the one it was trained on, and how does control delay change this?
+
+## 2. Set-up
+
+**Task.** A simulated two-link planar arm (links 0.30 m and 0.25 m) traces a circle of 10 cm radius in 4 s. The hand position comes from forward kinematics; the reference joint angles come from inverse kinematics.
+
+**Shared control.** The executed command is `lam * expert + (1 - lam) * human`. The coach sets `lam` in [0, 1] before each practice trial. The human command carries tremor-like noise that shrinks with skill; low skill also means reacting late. The expert command leads the reference by the known link delay plus the joint's natural lag. Control delay is 0, 100, 200, 300 or 400 ms.
+
+**Joint plant.** Each joint is a second-order system (4 Hz, damping 0.9). This is a simplification, not a MuJoCo physics model.
+
+**Learners (all constants are my assumptions, not measured human values).**
+
+| Model | Mechanism |
+|---|---|
+| M1 two-state | Fast memory that forgets quickly plus slow memory that lasts |
+| M2 one-state | One skill variable that grows with effortful practice and decays |
+| M3 reliance | Like M2, but receiving help builds reliance, which reduces learning and unaided skill |
+| M4 demonstrations | Watching the robot perform also teaches. Never used for training the M1-only or mixed coaches |
+
+In every model, learning needs effort (`1 - lam`) and an error that is neither too small nor hopeless. A session is 60 practice trials, followed by a simulated week without practice (forgetting constants differ by model).
+
+**Coach.** A small neural network (5 inputs, 6 hidden units) observes last-trial error, a running average of error, progress through the session, the previous `lam` and error change. It sees error with 10% noise and cannot see the learner's true skill. It is trained with evolution strategies, a black-box RL method, with reward equal to minus the unaided tracking error one week later.
+
+**Comparisons.**
+- No help, always help (0.9), constant help, linear fading, and error-based assist-as-needed. Constant, fading and assist-as-needed are tuned once on M1 at 100 ms, the same condition the coach trains on.
+- An *oracle* simple rule: the best of constant, fading and assist-as-needed, re-tuned separately for every test cell using test information. It is an upper bound for simple rules, not a fair competitor.
+- RL coach trained on M1 only (8 seeds), RL coach trained on a mix of M1, M2 and M3 (8 seeds), and leave-one-model-out coaches trained on three models and tested on the fourth (3 seeds each).
+
+**Evaluation.** 600 simulated learners per model and delay, with the same random learners for every policy. Seed ranges in the figures show variation from coach training only.
+
+## 3. Results
+
+![Skill one week later against control delay](fig1_week_later_error.png)
+
+![Transfer to learners the coach was not trained on](fig2_transfer.png)
+
+1. **Looking skilled during practice is not the same as being skilled.** On M1 at 100 ms, "always help" cut practice error to 0.82 cm, yet unaided error after the week was 8.08 cm, against 5.23 cm for no help at all.
+2. **The coach beats help rules tuned once.** On M1 to M3, the M1-trained coach had 14.8% lower one-week error than assist-as-needed and 12.7% lower than fading, averaged over delays. At 300 and 400 ms the gaps were 25.1% and 23.1%.
+3. **It matches, but does not beat, the oracle simple rule on M1 to M3.** The coach was within about ±2% of the oracle, which is inside the seed-to-seed range, so I cannot claim an advantage. One fixed coach matches rules re-tuned for every condition.
+4. **Training on a mix of learner models did not help** on M1 to M3. The mixed coach was slightly worse than the M1-only coach.
+5. **The coach failed on M4.** It was about 30 to 34% worse than the oracle, which for M4 is simply "always help" (help teaches there). It still beat the tuned fading and assist-as-needed rules on M4 (4.5 cm against 5.0 to 5.1 cm). Coaches trained on the other three models, including one coach evaluated on M4 after training on M1, M2 and M3, showed the same failure, so adding more learner types of the same kind does not fix it.
+6. **The coach asks for little help.** Its mean `lam` rose from about 0.1 at 0 ms to about 0.3 at 400 ms, similar to the oracle on M1 to M3, but on M4 the oracle uses 0.9.
+
+## 4. Interpretation
+
+My explanation, which I have **not tested**, is that error alone cannot reveal whether help teaches or harms. On M1 to M3 more help means worse unaided skill, and on M4 the reverse, yet in a session the coach sees only a noisy error. A coach that probes, for example by briefly reducing help and watching the response, or one with memory across sessions, might identify the regime. That is the natural next experiment.
+
+## 5. Limitations
+
+- **Everything is simulated.** The learner models share my assumptions and cannot show how real people learn. Results should be read as a stress test of coach design, not as evidence about humans.
+- **M4 was added after I saw M1 to M3 results**, because those three models behaved alike. It was not specified in advance.
+- **Not MuJoCo.** The arm uses analytical kinematics and a linear joint model with a precomputed error table, so a laptop can run the study in minutes.
+- **The expert knows the delay exactly.** Real delay estimation would add error.
+- **Small numbers of seeds** (8, and 3 for leave-one-out) and no formal significance tests.
+- **Novelty is unconfirmed.** I have not completed a literature review. Related work on assist-as-needed and RL assistance exists, and my contribution is at most this particular robustness test.
+- No hardware, EMG or human trial has been done.
+
+## 6. Reproduce
+
+See `README.md`. All runs are seeded; a spot-check recomputation matched the saved results to six decimals.

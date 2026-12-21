@@ -1,0 +1,171 @@
+<title>Delay arm lab</title>
+<meta name="claude:search" content="Interactive simulation of a two-link robot arm tracing a circle while its control commands arrive late and shaky. Sliders set network delay, operator skill and the share of automatic help. Shows the hand trail, joint command waveform and tracking error. Also called a shared control or teleoperation delay demo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: lab bench. Arm stage on the left, instrument panel on the right, stacked on phones. */
+:root{
+  --bg:#f3f5f7; --panel:#ffffff; --ink:#15212b; --muted:#5b6b78; --line:#d5dde3;
+  --trail:#0b6fb3; --arm:#1d2a33; --target:#8a96a0; --dot:#d4561a; --cmd:#c98600; --act:#0f8a6a;
+  --good:#0f8a6a; --bad:#b4312a;
+  --head:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161c; --panel:#18222a; --ink:#e6edf2; --muted:#93a4b1; --line:#2b3a45;
+  --trail:#4aa8e8; --arm:#dbe5ec; --target:#6c7b87; --dot:#ff8a4c; --cmd:#f0b429; --act:#3fc9a0;
+  --good:#3fc9a0; --bad:#f0746c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161c; --panel:#18222a; --ink:#e6edf2; --muted:#93a4b1; --line:#2b3a45;
+  --trail:#4aa8e8; --arm:#dbe5ec; --target:#6c7b87; --dot:#ff8a4c; --cmd:#f0b429; --act:#3fc9a0;
+  --good:#3fc9a0; --bad:#f0746c; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:16px}
+h1{font:700 1.6rem/1.2 var(--head);margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+canvas{display:block;width:100%;height:auto}
+.ctl{display:grid;gap:4px;margin-bottom:14px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--trail)}
+.ctl small{color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--trail)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 .9rem var(--body);background:var(--trail);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--dot);outline-offset:2px}
+.cmp{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.cmp td,.cmp th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+.cmp th{font-weight:500;color:var(--muted)}
+.big{font:700 2rem var(--head);font-variant-numeric:tabular-nums}
+.leg{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;margin-top:6px}
+.leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+.q{border-left:3px solid var(--dot);padding-left:12px}
+.q p{margin:4px 0}
+#ans{display:none;color:var(--ink)}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Delay arm lab</h1>
+    <p class="sub">A two-link arm must trace a circle in 4 seconds. The operator's commands reach the joints late and shaky. An expert controller can blend in. Move the sliders and watch what changes.</p>
+  </header>
+  <div class="grid">
+    <div class="card">
+      <canvas id="stage" width="680" height="740" aria-label="Arm tracing a circle"></canvas>
+      <div class="leg"><span><i style="background:var(--target)"></i>target circle</span><span><i style="background:var(--trail)"></i>hand trail</span><span><i style="background:var(--dot)"></i>target point</span></div>
+    </div>
+    <div style="display:grid;gap:16px;align-content:start;min-width:0">
+      <div class="card">
+        <div class="ctl"><label for="d">Control delay <output id="dv">300 ms</output></label>
+        <input id="d" type="range" min="0" max="400" step="100" value="300"><small>Time for a command to reach the joint. Think wireless link.</small></div>
+        <div class="ctl"><label for="th">Operator skill <output id="tv">0.30</output></label>
+        <input id="th" type="range" min="0" max="1" step="0.05" value="0.3"><small>Low skill means a late, shaky command. High skill leads the delay.</small></div>
+        <div class="ctl"><label for="la">Expert help (lam) <output id="lv">0.30</output></label>
+        <input id="la" type="range" min="0" max="1" step="0.05" value="0.3"><small>executed = lam &times; expert + (1 &minus; lam) &times; human</small></div>
+        <div class="row"><button id="play">Replay</button><button id="seed" class="alt">New tremor</button></div>
+      </div>
+      <div class="card">
+        <div>RMS path error</div>
+        <div class="big" id="err">–</div>
+        <table class="cmp" aria-label="Same tremor, three help levels">
+          <tr><th>help (same tremor)</th><th>error</th></tr>
+          <tr><td>lam = 0</td><td id="e0"></td></tr>
+          <tr><td>lam = 0.3</td><td id="e3"></td></tr>
+          <tr><td>lam = 0.9</td><td id="e9"></td></tr>
+        </table>
+      </div>
+      <div class="card"><canvas id="wave" width="680" height="240" aria-label="Joint 1 command and actual angle"></canvas>
+        <div class="leg"><span><i style="background:var(--cmd)"></i>command sent</span><span><i style="background:var(--act)"></i>joint 1 actual</span><span><i style="background:var(--target)"></i>ideal</span></div></div>
+    </div>
+  </div>
+  <div class="card q">
+    <strong>Predict first</strong>
+    <p>Set delay to 300 ms and skill to 0.3. Before touching lam, write down what error you expect at lam = 0.9 compared with lam = 0. Then check the table. Now ask: is the lam = 0.9 operator any better at the task next week?</p>
+    <button class="alt" id="rev">Show the catch</button>
+    <p id="ans">Error during practice is not learning. With heavy help the expert does the work, so the human practises less and their unaided skill can end up worse. The full study measures error one simulated week later, with no help, for exactly this reason. This page only shows the practice-time effect.</p>
+  </div>
+</div>
+
+<script>
+//<physics>
+const L1=0.30,L2=0.25,DT=0.01,NSTEP=400,WN=2*Math.PI*4,ZETA=0.9,PLANT_LAG=Math.round(2*ZETA/WN/DT),LAG0=30;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0,v=0;while(!u)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function fk(q1,q2){return [L1*Math.cos(q1)+L2*Math.cos(q1+q2),L1*Math.sin(q1)+L2*Math.sin(q1+q2)]}
+function ik(x,y){const c2=Math.max(-1,Math.min(1,(x*x+y*y-L1*L1-L2*L2)/(2*L1*L2)));const q2=Math.acos(c2);
+  return [Math.atan2(y,x)-Math.atan2(L2*Math.sin(q2),L1+L2*Math.cos(q2)),q2]}
+const PATH=[],QREF=[];
+for(let t=0;t<NSTEP;t++){const a=2*Math.PI*t/NSTEP;const p=[0.28+0.10*Math.cos(a),0.12+0.10*Math.sin(a)];PATH.push(p);QREF.push(ik(p[0],p[1]))}
+function sim(theta,lam,dms,seed){
+  const d=Math.round(dms/10),rng=mulberry32(seed);
+  const shift=Math.round(-(1-theta)*LAG0+theta*(d+PLANT_LAG));
+  const sd=0.12*(1-theta)+0.01,a=0.97,s=Math.sqrt(1-a*a)*sd;
+  let n=[0,0],q=QREF[0].slice(),v=[0,0],e2=0;
+  const cmd=[],qs=[],hand=[];
+  for(let t=0;t<NSTEP;t++){
+    n=[a*n[0]+s*gauss(rng),a*n[1]+s*gauss(rng)];
+    const h=QREF[((t+shift)%NSTEP+NSTEP)%NSTEP],x=QREF[(t+d+PLANT_LAG)%NSTEP];
+    const c=[lam*x[0]+(1-lam)*(h[0]+n[0]),lam*x[1]+(1-lam)*(h[1]+n[1])];
+    cmd.push(c);
+    const u=t>=d?cmd[t-d]:QREF[0];
+    for(let k=0;k<2;k++){const acc=WN*WN*(u[k]-q[k])-2*ZETA*WN*v[k];v[k]+=acc*DT;q[k]+=v[k]*DT}
+    qs.push(q.slice());const p=fk(q[0],q[1]);hand.push(p);
+    e2+=(p[0]-PATH[t][0])**2+(p[1]-PATH[t][1])**2;
+  }
+  return {cmd,qs,hand,err:100*Math.sqrt(e2/NSTEP)};
+}
+//</physics>
+
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let seed=7,run=null,frame=0,raf=null;
+const st=$('stage'),sx=st.getContext('2d'),wv=$('wave'),wx=wv.getContext('2d');
+const X0=-0.1,X1=0.58,Y0=-0.32,Y1=0.42;
+const W=st.width,H=st.height;
+const P=(x,y)=>[(x-X0)/(X1-X0)*W,(Y1-y)/(Y1-Y0)*H];
+
+function params(){return {d:+$('d').value,th:+$('th').value,la:+$('la').value}}
+function compute(){
+  const p=params();
+  $('dv').textContent=p.d+' ms';$('tv').textContent=p.th.toFixed(2);$('lv').textContent=p.la.toFixed(2);
+  run=sim(p.th,p.la,p.d,seed);
+  $('err').textContent=run.err.toFixed(1)+' cm';
+  $('e0').textContent=sim(p.th,0,p.d,seed).err.toFixed(1)+' cm';
+  $('e3').textContent=sim(p.th,0.3,p.d,seed).err.toFixed(1)+' cm';
+  $('e9').textContent=sim(p.th,0.9,p.d,seed).err.toFixed(1)+' cm';
+}
+function draw(k){
+  sx.clearRect(0,0,W,H);
+  sx.lineWidth=3;sx.setLineDash([10,8]);sx.strokeStyle=css('--target');sx.beginPath();
+  PATH.forEach((p,i)=>{const [x,y]=P(p[0],p[1]);i?sx.lineTo(x,y):sx.moveTo(x,y)});sx.closePath();sx.stroke();sx.setLineDash([]);
+  sx.lineWidth=3.5;sx.strokeStyle=css('--trail');sx.beginPath();
+  for(let i=0;i<=k;i++){const [x,y]=P(run.hand[i][0],run.hand[i][1]);i?sx.lineTo(x,y):sx.moveTo(x,y)}sx.stroke();
+  const q=run.qs[k],e=[L1*Math.cos(q[0]),L1*Math.sin(q[0])],h=run.hand[k];
+  const b=P(0,0),pe=P(e[0],e[1]),ph=P(h[0],h[1]);
+  sx.strokeStyle=css('--arm');sx.lineWidth=9;sx.lineCap='round';sx.beginPath();sx.moveTo(...b);sx.lineTo(...pe);sx.lineTo(...ph);sx.stroke();
+  sx.fillStyle=css('--arm');[pe,ph].forEach(p=>{sx.beginPath();sx.arc(p[0],p[1],8,0,7);sx.fill()});
+  sx.fillRect(b[0]-12,b[1]-12,24,24);
+  const tg=P(PATH[k][0],PATH[k][1]);sx.fillStyle=css('--dot');sx.beginPath();sx.arc(tg[0],tg[1],9,0,7);sx.fill();
+  // waveform
+  const w=wv.width,hh=wv.height;wx.clearRect(0,0,w,hh);
+  const ideal=QREF.map(r=>r[0]),cm=run.cmd.map(r=>r[0]),ac=run.qs.map(r=>r[0]);
+  const all=ideal.concat(cm,ac),lo=Math.min(...all),hi=Math.max(...all),pad=10;
+  const X=i=>i/(NSTEP-1)*(w-2*pad)+pad,Y=v=>hh-pad-(v-lo)/(hi-lo)*(hh-2*pad);
+  [[ideal,'--target',2],[cm,'--cmd',2.5],[ac,'--act',3]].forEach(([arr,c,lw])=>{
+    wx.strokeStyle=css(c);wx.lineWidth=lw;wx.beginPath();
+    for(let i=0;i<=k;i++){i?wx.lineTo(X(i),Y(arr[i])):wx.moveTo(X(i),Y(arr[i]))}wx.stroke()});
+}
+function play(){cancelAnimationFrame(raf);frame=0;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){draw(NSTEP-1);return}
+  (function step(){draw(frame);frame+=4;if(frame<NSTEP)raf=requestAnimationFrame(step);else draw(NSTEP-1)})()}
+['d','th','la'].forEach(id=>$(id).addEventListener('input',()=>{compute();cancelAnimationFrame(raf);draw(NSTEP-1)}));
+['d','th','la'].forEach(id=>$(id).addEventListener('change',play));
+$('play').onclick=play;
+$('seed').onclick=()=>{seed=Math.floor(Math.random()*1e6);compute();play()};
+$('rev').onclick=()=>{$('ans').style.display='block';$('rev').hidden=true};
+compute();play();
+</script>
