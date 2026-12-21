@@ -1,6 +1,35 @@
 # Robot coach robustness study
 
-Simulation study: can an RL coach that sets how much a robot arm helps a learner, trained on one mathematical learner model, be trusted on others, under control delay? See `REPORT.md` for results and limitations.
+*Vishwamin Patha, B.Tech ECE (2026), MGIT Hyderabad. A simulation study, December 2026.*
+
+## Why this project
+
+Robots that help a person learn a motor skill (rehabilitation arms, surgical trainers, teleoperated tools) face a trap. The more the robot helps, the better the learner looks during practice, but the less the learner may actually learn. A shared-control robot also works through a communication link, so every command arrives late. Delay makes the human's job harder and tempts a system to help more.
+
+## The question
+
+Can a small learned coach decide *how much* the robot should help, moment to moment, so that the learner is better **unaided one week later**? And can a coach trained on one mathematical model of a learner be trusted on other learners it never saw, under 0 to 400 ms of control delay?
+
+## What I built
+
+- A two-link planar arm with real forward and inverse kinematics, a second-order joint plant, tremor-like noise and a command delay.
+- Shared control: `executed = lam * expert + (1 - lam) * human`, where `lam` is set by the coach.
+- Four simulated learner models (two-state memory, one-state, reliance on help, learning from demonstrations). The last is held out of training.
+- A coach: a small neural network (5 inputs, 6 hidden units) trained by evolution strategies. It sees only noisy error and session progress, never the learner's true skill.
+- Baselines: no help, always help, constant, fading, assist-as-needed, and an oracle rule tuned with test information (an upper bound, not a fair rival).
+- Leave-one-model-out transfer tests, to measure how the coach behaves on learners it was not trained for.
+
+## What I found
+
+Always helping looks best during practice and is worst a week later. The learned coach beat the tuned fading and assist-as-needed rules, and matched but did not beat the oracle, within seed noise. On the held-out demonstration-learning model it failed to match the oracle, so training on one learner model does not guarantee behaviour on another. That is the main result. Full numbers and limitations are in `REPORT.md`.
+
+## What this is not
+
+It is simulation only. The learner models are my assumptions, not data from people. There are 8 training seeds (3 for leave-one-out) and no formal significance tests. I have not done a full literature review, so I do not claim novelty. I would treat this as a testbed for the failure modes, not a finished result.
+
+## Where it goes next (planned, not built)
+
+Replace the fixed delay with a simulated wireless link (delay, jitter, packet loss), add a delay-aware estimator (Kalman filter or Smith predictor) and a runtime safety monitor that overrides the coach, and check embedded feasibility such as fixed-point arithmetic and sampling-rate budget on a microcontroller-class timing model.
 
 ![Same arm, same shaky operator, 300 ms control delay, three levels of expert help](watch.gif)
 
