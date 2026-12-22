@@ -46,6 +46,8 @@ Stage 2 (link, estimator, basic shield) is built in `netlink.py`. Still to do: p
 
 - Follow-up: giving the coach unaided probe trials did **not** close the gap on the held-out model (see `REPORT.md`). Training data, not missing information alone, seems to be the limit. Untested.
 - Stage 2 (network link): a Kalman receiver on the packet stream kept error lowest under jitter and bursty loss, and was the most robust to a 600 ms blackout. A simple stop-shield helped naive extrapolation but hurt the Kalman receiver. See `fig3_network_link.png`.
+- Stage 3: coaches trained on plain delay, tested unchanged on lossy-link tables, kept beating assist-as-needed (by 8% to 10% on the lossy links) and the held-out-model gap stayed. The receiver (Kalman against hold) changed error more than the choice of coach.
+- Stage 4 (shield): a bounded shield (fading prediction plus a command slew limit) removed joint-speed lurches in every tested case, at a cost in tracking error. Without any shield the Kalman receiver lurched in two thirds of runs even with no blackout. See `REPORT.md`.
 - Simulation only. The learner constants are assumptions, 8 seeds (3 for leave-one-out), no significance tests. See `REPORT.md` for the full limitations.
 
 ## Watch it
@@ -68,6 +70,8 @@ Stage 2 (link, estimator, basic shield) is built in `netlink.py`. Still to do: p
 | `viewer.html` | Interactive sliders for delay, skill and help |
 | `probe.py` | Follow-up: coach that can see unaided probe trials; writes `probe_results.csv` |
 | `netlink.py` | Stage 2: lossy, jittery link, four receiver strategies, safety shield; writes `netlink_results.csv`, `netlink_blackout.csv` |
+| `linkcoach.py` | Stage 3: tests the stage-1 coaches on lossy-link error tables; writes `link_coach_results.csv` |
+| `shield.py` | Stage 4: none vs stop vs bounded shield under blackouts; writes `shield_results.csv` |
 | `plots.py` | Draws `fig1_week_later_error.png`, `fig2_transfer.png`, `transfer_summary.csv` |
 
 ## Run

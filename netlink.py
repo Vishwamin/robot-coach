@@ -44,17 +44,25 @@ def make_net(m, loss, jit_ms, burst, rng, blackout=0):
     return arr
 
 
-def rollout(strategy, shield, noise, arr, theta, lam, dnom, kf=None):
+TAPER = 80                 # bounded shield: prediction fades out over 800 ms of silence
+SLEW = 0.012               # bounded shield: max command change per 10 ms step (rad) = 1.2 rad/s (first tried 0.02, above the lurch threshold)
+VREF = np.abs(np.diff(QREF, axis=0)).max() / DT   # peak joint speed of the nominal path (rad/s)
+VLIM = 2 * VREF            # a run 'lurches' if any joint exceeds this speed
+
+
+def rollout(strategy, shield, noise, arr, theta, lam, dnom, kf=None, ret_all=False):
     m = noise.shape[1]
     q_kf, r_kf, g_kf = kf if kf else (KF_Q, KF_R, KF_GAIN)
-    shift = int(round(-(1 - theta) * LAG0 + theta * (dnom + PLANT_LAG)))
+    theta = np.asarray(theta, float); lam = np.asarray(lam, float)
+    shift = np.round(-(1 - theta) * LAG0 + theta * (dnom + PLANT_LAG)).astype(int)
+    lam = lam[:, None] if lam.ndim else lam
     q = np.repeat(QREF[0][None, :], m, 0); v = np.zeros((m, 2))
     cmd = np.zeros((NSTEP, m, 2)); idx = np.arange(m)
     ls = np.full(m, -1); val = np.repeat(QREF[0][None, :], m, 0)
     pls = np.full(m, -1); pval = val.copy(); slope = np.zeros((m, 2))
     pos = val.copy(); vel = np.zeros((m, 2)); P00 = np.full((m, 2), 1.0); P01 = np.zeros((m, 2)); P11 = np.full((m, 2), 1.0)
     u_prev = val.copy()
-    se = np.zeros(m); peak = np.zeros(m); safe_t = np.zeros(m)
+    se = np.zeros(m); peak = np.zeros(m); safe_t = np.zeros(m); vpk = np.zeros(m); u_app = val.copy()
     seqs = np.arange(NSTEP)[None, :]
     for t in range(NSTEP):
         human = QREF[(t + shift) % NSTEP] + noise[t]
@@ -87,9 +95,11 @@ def rollout(strategy, shield, noise, arr, theta, lam, dnom, kf=None):
         if strategy == "hold":
             u = val
         elif strategy == "extrap":
-            u = val + np.clip(slope * age, -0.5, 0.5)
+            tap = np.clip(1 - age / TAPER, 0, 1) if shield == "bounded" else 1.0
+            u = val + np.clip(slope * age * tap, -0.5, 0.5)
         elif strategy == "kalman":
-            u = pos + np.clip(g_kf * vel * age, -0.5, 0.5)
+            tap = np.clip(1 - age / TAPER, 0, 1) if shield == "bounded" else 1.0
+            u = pos + np.clip(g_kf * vel * age * tap, -0.5, 0.5)
         else:  # buffer: play packet (t - dnom) if it has arrived, else hold the last played value
             sq = t - dnom
             if sq >= 0:
@@ -98,18 +108,24 @@ def rollout(strategy, shield, noise, arr, theta, lam, dnom, kf=None):
             else:
                 u = u_prev
         u_prev = u
-        if shield:
+        if shield == "bounded":
+            u = u_app + np.clip(u - u_app, -SLEW, SLEW)
+        elif shield:
             unsafe = ((ls < 0) | (t - ls > A_MAX))[:, None]
             u = np.where(unsafe, q, q + np.clip(u - q, -CLIP, CLIP))
             safe_t += unsafe[:, 0]
+        u_app = u
         acc = WN * WN * (u - q) - 2 * ZETA * WN * v
         v = v + acc * DT; q = q + v * DT
+        vpk = np.maximum(vpk, np.abs(v).max(axis=1))
         d2 = np.sum((fk(q) - PATH[t]) ** 2, axis=-1)
         se += d2; peak = np.maximum(peak, np.sqrt(d2))
+    if ret_all:
+        return 100 * np.sqrt(se / NSTEP), 100 * peak, safe_t / NSTEP, vpk
     return 100 * np.sqrt(se / NSTEP), 100 * peak, safe_t / NSTEP
 
 
-def run_cfg(strategy, shield, loss, jit, burst, seed, m=200, theta=0.6, lam=0.5, kf=None, blackout=0):
+def run_cfg(strategy, shield, loss, jit, burst, seed, m=200, theta=0.6, lam=0.5, kf=None, blackout=0, ret_all=False):
     rng = np.random.default_rng(seed)
     noise = np.zeros((NSTEP, m, 2)); n = np.zeros((m, 2)); sd = arm.noise_sd(theta); a = 0.97
     for t in range(NSTEP):
@@ -118,7 +134,7 @@ def run_cfg(strategy, shield, loss, jit, burst, seed, m=200, theta=0.6, lam=0.5,
     dn = D0 + int(round(jit / 10.0))
     if strategy == "buffer":
         dn = D0 + int(round(2 * jit / 10.0))
-    return rollout(strategy, shield, noise, arr, theta, lam, dn, kf)
+    return rollout(strategy, shield, noise, arr, theta, lam, dn, kf, ret_all)
 
 
 def tune():

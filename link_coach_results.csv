@@ -1,0 +1,337 @@
+cond,model,policy,seed,week
+plain 100 ms delay,M1 two-state,No help,-1,5.227791423382347
+plain 100 ms delay,M1 two-state,Always help (0.9),-1,8.08378982985107
+plain 100 ms delay,M1 two-state,Fading (0.35->0),-1,4.11677706277245
+plain 100 ms delay,M1 two-state,Assist-as-needed (k=0.12),-1,4.209976280634678
+plain 100 ms delay,M1 two-state,Oracle (re-tuned),-1,4.116144533580531
+plain 100 ms delay,M1 two-state,RL coach (trained on M1),0,4.008670454229017
+plain 100 ms delay,M1 two-state,RL coach (trained on M1),1,4.014259014472209
+plain 100 ms delay,M1 two-state,RL coach (trained on M1),2,4.012058873347267
+plain 100 ms delay,M1 two-state,RL coach (trained on M1),3,4.0086159930894985
+plain 100 ms delay,M1 two-state,RL coach (trained on M1),4,4.025612568090213
+plain 100 ms delay,M1 two-state,RL coach (trained on M1),5,4.013363991975353
+plain 100 ms delay,M1 two-state,RL coach (trained on M1),6,4.029559897719028
+plain 100 ms delay,M1 two-state,RL coach (trained on M1),7,4.004586934826726
+plain 100 ms delay,M1 two-state,RL coach (trained on mix),0,4.045310343072766
+plain 100 ms delay,M1 two-state,RL coach (trained on mix),1,4.0134695585903595
+plain 100 ms delay,M1 two-state,RL coach (trained on mix),2,4.015622206845658
+plain 100 ms delay,M1 two-state,RL coach (trained on mix),3,4.0373636342652865
+plain 100 ms delay,M1 two-state,RL coach (trained on mix),4,4.005299233050802
+plain 100 ms delay,M1 two-state,RL coach (trained on mix),5,4.008673082052542
+plain 100 ms delay,M1 two-state,RL coach (trained on mix),6,4.012258182092982
+plain 100 ms delay,M1 two-state,RL coach (trained on mix),7,4.00761495358354
+plain 100 ms delay,M2 one-state,No help,-1,4.228949610345351
+plain 100 ms delay,M2 one-state,Always help (0.9),-1,7.9833129144450625
+plain 100 ms delay,M2 one-state,Fading (0.35->0),-1,3.662834729569413
+plain 100 ms delay,M2 one-state,Assist-as-needed (k=0.12),-1,3.6940782726807107
+plain 100 ms delay,M2 one-state,Oracle (re-tuned),-1,3.6597506352747633
+plain 100 ms delay,M2 one-state,RL coach (trained on M1),0,3.5129127835120455
+plain 100 ms delay,M2 one-state,RL coach (trained on M1),1,3.5173874755883086
+plain 100 ms delay,M2 one-state,RL coach (trained on M1),2,3.518174189378812
+plain 100 ms delay,M2 one-state,RL coach (trained on M1),3,3.5153207885304316
+plain 100 ms delay,M2 one-state,RL coach (trained on M1),4,3.525658058440762
+plain 100 ms delay,M2 one-state,RL coach (trained on M1),5,3.5167314455442815
+plain 100 ms delay,M2 one-state,RL coach (trained on M1),6,3.535623548989253
+plain 100 ms delay,M2 one-state,RL coach (trained on M1),7,3.509309170973238
+plain 100 ms delay,M2 one-state,RL coach (trained on mix),0,3.533782083987128
+plain 100 ms delay,M2 one-state,RL coach (trained on mix),1,3.5075891869754696
+plain 100 ms delay,M2 one-state,RL coach (trained on mix),2,3.5120127674326174
+plain 100 ms delay,M2 one-state,RL coach (trained on mix),3,3.536611339270994
+plain 100 ms delay,M2 one-state,RL coach (trained on mix),4,3.5047206547101024
+plain 100 ms delay,M2 one-state,RL coach (trained on mix),5,3.505329077744406
+plain 100 ms delay,M2 one-state,RL coach (trained on mix),6,3.512823945299182
+plain 100 ms delay,M2 one-state,RL coach (trained on mix),7,3.504045693947516
+plain 100 ms delay,M3 reliance,No help,-1,4.064705278698206
+plain 100 ms delay,M3 reliance,Always help (0.9),-1,8.04876823284601
+plain 100 ms delay,M3 reliance,Fading (0.35->0),-1,3.5819921043222305
+plain 100 ms delay,M3 reliance,Assist-as-needed (k=0.12),-1,3.620086779082247
+plain 100 ms delay,M3 reliance,Oracle (re-tuned),-1,3.5664117069749848
+plain 100 ms delay,M3 reliance,RL coach (trained on M1),0,3.415932328450273
+plain 100 ms delay,M3 reliance,RL coach (trained on M1),1,3.4029621919908664
+plain 100 ms delay,M3 reliance,RL coach (trained on M1),2,3.433130087819691
+plain 100 ms delay,M3 reliance,RL coach (trained on M1),3,3.427231158187302
+plain 100 ms delay,M3 reliance,RL coach (trained on M1),4,3.4209066962810137
+plain 100 ms delay,M3 reliance,RL coach (trained on M1),5,3.4196854826362535
+plain 100 ms delay,M3 reliance,RL coach (trained on M1),6,3.4285629598868748
+plain 100 ms delay,M3 reliance,RL coach (trained on M1),7,3.3988070322898456
+plain 100 ms delay,M3 reliance,RL coach (trained on mix),0,3.4157121514420727
+plain 100 ms delay,M3 reliance,RL coach (trained on mix),1,3.397048100781188
+plain 100 ms delay,M3 reliance,RL coach (trained on mix),2,3.393875919760821
+plain 100 ms delay,M3 reliance,RL coach (trained on mix),3,3.4224141563875627
+plain 100 ms delay,M3 reliance,RL coach (trained on mix),4,3.3935712413683903
+plain 100 ms delay,M3 reliance,RL coach (trained on mix),5,3.3868561761717784
+plain 100 ms delay,M3 reliance,RL coach (trained on mix),6,3.404823316464322
+plain 100 ms delay,M3 reliance,RL coach (trained on mix),7,3.384591648022835
+plain 100 ms delay,M4 learns from demonstrations,No help,-1,6.116631505651609
+plain 100 ms delay,M4 learns from demonstrations,Always help (0.9),-1,2.980912121236817
+plain 100 ms delay,M4 learns from demonstrations,Fading (0.35->0),-1,3.972650229285369
+plain 100 ms delay,M4 learns from demonstrations,Assist-as-needed (k=0.12),-1,4.1343146925626115
+plain 100 ms delay,M4 learns from demonstrations,Oracle (re-tuned),-1,2.980912121236817
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on M1),0,3.8996367848241493
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on M1),1,3.950355284366414
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on M1),2,3.884735316024193
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on M1),3,3.8837818028017677
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on M1),4,3.9389188656481458
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on M1),5,3.904872497052647
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on M1),6,3.954899411966942
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on M1),7,3.919152510826716
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on mix),0,4.0235480170466875
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on mix),1,3.952480875223676
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on mix),2,3.9604882871213265
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on mix),3,3.9863511205813937
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on mix),4,3.9239831194303165
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on mix),5,3.950762814436854
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on mix),6,3.9367615460793264
+plain 100 ms delay,M4 learns from demonstrations,RL coach (trained on mix),7,3.9527925564757123
+"jitter 50, loss 20% burst, Kalman",M1 two-state,No help,-1,5.159288714787083
+"jitter 50, loss 20% burst, Kalman",M1 two-state,Always help (0.9),-1,8.134014375576731
+"jitter 50, loss 20% burst, Kalman",M1 two-state,Fading (0.35->0),-1,4.073060411204776
+"jitter 50, loss 20% burst, Kalman",M1 two-state,Assist-as-needed (k=0.12),-1,4.281695426061395
+"jitter 50, loss 20% burst, Kalman",M1 two-state,Oracle (re-tuned),-1,4.058821347610508
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on M1),0,3.8091427948256236
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on M1),1,3.8078896487852063
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on M1),2,3.8211456790167495
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on M1),3,3.814367098846213
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on M1),4,3.8317048379999505
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on M1),5,3.8166065604125756
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on M1),6,3.8388131132195698
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on M1),7,3.7978114775131333
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on mix),0,3.8296928991596237
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on mix),1,3.801873470793575
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on mix),2,3.80646442315618
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on mix),3,3.833046661839382
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on mix),4,3.7973199555842228
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on mix),5,3.795932253626926
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on mix),6,3.806305738163937
+"jitter 50, loss 20% burst, Kalman",M1 two-state,RL coach (trained on mix),7,3.7937320568237785
+"jitter 50, loss 20% burst, Kalman",M2 one-state,No help,-1,4.121178410588902
+"jitter 50, loss 20% burst, Kalman",M2 one-state,Always help (0.9),-1,8.09072617892101
+"jitter 50, loss 20% burst, Kalman",M2 one-state,Fading (0.35->0),-1,3.3805180212802974
+"jitter 50, loss 20% burst, Kalman",M2 one-state,Assist-as-needed (k=0.12),-1,3.5146069810185385
+"jitter 50, loss 20% burst, Kalman",M2 one-state,Oracle (re-tuned),-1,3.3766120011329703
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on M1),0,3.2338982663618867
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on M1),1,3.236343892104331
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on M1),2,3.2392939691814786
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on M1),3,3.2364867429290354
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on M1),4,3.2431819952748566
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on M1),5,3.2362359497413498
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on M1),6,3.246723134775166
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on M1),7,3.229476081323791
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on mix),0,3.2521215679655495
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on mix),1,3.2358397263680128
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on mix),2,3.23494054297468
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on mix),3,3.2462060578776692
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on mix),4,3.229421393472685
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on mix),5,3.230538681946929
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on mix),6,3.2345075738554283
+"jitter 50, loss 20% burst, Kalman",M2 one-state,RL coach (trained on mix),7,3.2304844610938637
+"jitter 50, loss 20% burst, Kalman",M3 reliance,No help,-1,4.026448120702644
+"jitter 50, loss 20% burst, Kalman",M3 reliance,Always help (0.9),-1,8.119082567183959
+"jitter 50, loss 20% burst, Kalman",M3 reliance,Fading (0.35->0),-1,3.350833423607913
+"jitter 50, loss 20% burst, Kalman",M3 reliance,Assist-as-needed (k=0.12),-1,3.4711743113153535
+"jitter 50, loss 20% burst, Kalman",M3 reliance,Oracle (re-tuned),-1,3.3567843998094133
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on M1),0,3.19003880741478
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on M1),1,3.1803552083929785
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on M1),2,3.203220420480733
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on M1),3,3.1963418267724966
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on M1),4,3.20066711543415
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on M1),5,3.194997865748955
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on M1),6,3.1974220366377413
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on M1),7,3.175668125078449
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on mix),0,3.18886807680352
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on mix),1,3.1809398917572995
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on mix),2,3.1778499491698518
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on mix),3,3.192163135331396
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on mix),4,3.177386182229713
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on mix),5,3.171896318400757
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on mix),6,3.179970466294981
+"jitter 50, loss 20% burst, Kalman",M3 reliance,RL coach (trained on mix),7,3.1708628593308927
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,No help,-1,6.168707041809756
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,Always help (0.9),-1,2.735192757459043
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,Fading (0.35->0),-1,3.7429429534662235
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,Assist-as-needed (k=0.12),-1,4.018222297079943
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,Oracle (re-tuned),-1,2.735192757459043
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),0,3.702628782671934
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),1,3.7440493216876303
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),2,3.6919507522032187
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),3,3.6913649606664323
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),4,3.7241204576068836
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),5,3.702675325099808
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),6,3.735728873314389
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),7,3.7194276723599313
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),0,3.8119791970516688
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),1,3.759024676785201
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),2,3.7564439918013695
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),3,3.7613563683535003
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),4,3.728831430251312
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),5,3.75489373916855
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),6,3.73859187630781
+"jitter 50, loss 20% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),7,3.7584406827604386
+"jitter 50, loss 20% burst, hold",M1 two-state,No help,-1,5.912139960109039
+"jitter 50, loss 20% burst, hold",M1 two-state,Always help (0.9),-1,8.343452904718852
+"jitter 50, loss 20% burst, hold",M1 two-state,Fading (0.35->0),-1,4.342526359979856
+"jitter 50, loss 20% burst, hold",M1 two-state,Assist-as-needed (k=0.12),-1,4.600996160331021
+"jitter 50, loss 20% burst, hold",M1 two-state,Oracle (re-tuned),-1,4.358316851596997
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on M1),0,4.157984941822377
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on M1),1,4.167114637157167
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on M1),2,4.163485247423654
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on M1),3,4.159246593795772
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on M1),4,4.177432193203032
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on M1),5,4.162035624967987
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on M1),6,4.184332554490528
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on M1),7,4.1535001393173765
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on mix),0,4.217736935701231
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on mix),1,4.169635913891389
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on mix),2,4.168905672216673
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on mix),3,4.197230842267783
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on mix),4,4.1569916579919015
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on mix),5,4.160777910843073
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on mix),6,4.157588840490138
+"jitter 50, loss 20% burst, hold",M1 two-state,RL coach (trained on mix),7,4.161572435552079
+"jitter 50, loss 20% burst, hold",M2 one-state,No help,-1,4.829437224738706
+"jitter 50, loss 20% burst, hold",M2 one-state,Always help (0.9),-1,8.305802259768727
+"jitter 50, loss 20% burst, hold",M2 one-state,Fading (0.35->0),-1,3.712086258937934
+"jitter 50, loss 20% burst, hold",M2 one-state,Assist-as-needed (k=0.12),-1,3.8535964143927646
+"jitter 50, loss 20% burst, hold",M2 one-state,Oracle (re-tuned),-1,3.71266411330694
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on M1),0,3.6166834219253627
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on M1),1,3.6285459678220846
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on M1),2,3.618914401802248
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on M1),3,3.616636686041575
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on M1),4,3.630374004735483
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on M1),5,3.6183545752529565
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on M1),6,3.6332988783325146
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on M1),7,3.615023881268782
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on mix),0,3.6629663346781656
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on mix),1,3.631174226532543
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on mix),2,3.629304543785206
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on mix),3,3.645712763052182
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on mix),4,3.618929138006215
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on mix),5,3.6238149869190566
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on mix),6,3.618760325579546
+"jitter 50, loss 20% burst, hold",M2 one-state,RL coach (trained on mix),7,3.624890476796026
+"jitter 50, loss 20% burst, hold",M3 reliance,No help,-1,4.711946424978135
+"jitter 50, loss 20% burst, hold",M3 reliance,Always help (0.9),-1,8.33031593390321
+"jitter 50, loss 20% burst, hold",M3 reliance,Fading (0.35->0),-1,3.7361673293058555
+"jitter 50, loss 20% burst, hold",M3 reliance,Assist-as-needed (k=0.12),-1,3.896528213197561
+"jitter 50, loss 20% burst, hold",M3 reliance,Oracle (re-tuned),-1,3.7740787496536154
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on M1),0,3.623411324056363
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on M1),1,3.6098821816175843
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on M1),2,3.6375469263314493
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on M1),3,3.632109635535184
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on M1),4,3.630983045166725
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on M1),5,3.625265109833369
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on M1),6,3.6160957567551106
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on M1),7,3.6027475451096174
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on mix),0,3.6401253318923077
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on mix),1,3.623186424347259
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on mix),2,3.6058829624149955
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on mix),3,3.622706424982006
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on mix),4,3.6126227298233897
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on mix),5,3.601107861531482
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on mix),6,3.603225624185252
+"jitter 50, loss 20% burst, hold",M3 reliance,RL coach (trained on mix),7,3.605781983040767
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,No help,-1,6.692706954431292
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,Always help (0.9),-1,3.1106601211854454
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,Fading (0.35->0),-1,4.1251614947830895
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,Assist-as-needed (k=0.12),-1,4.4178780207541015
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,Oracle (re-tuned),-1,3.1106601211854454
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on M1),0,4.051267829012427
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on M1),1,4.1170336733867074
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on M1),2,4.029820335693663
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on M1),3,4.0302570258230555
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on M1),4,4.093379792121139
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on M1),5,4.05372645689371
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on M1),6,4.113379989991638
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on M1),7,4.081161910031202
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on mix),0,4.229250227679838
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on mix),1,4.129586600337785
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on mix),2,4.140206366089119
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on mix),3,4.1604025997755265
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on mix),4,4.093232756881327
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on mix),5,4.133644526738067
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on mix),6,4.101927003380316
+"jitter 50, loss 20% burst, hold",M4 learns from demonstrations,RL coach (trained on mix),7,4.134467660121564
+"jitter 100, loss 30% burst, Kalman",M1 two-state,No help,-1,6.077079732785561
+"jitter 100, loss 30% burst, Kalman",M1 two-state,Always help (0.9),-1,8.496410965975116
+"jitter 100, loss 30% burst, Kalman",M1 two-state,Fading (0.35->0),-1,4.150820140572849
+"jitter 100, loss 30% burst, Kalman",M1 two-state,Assist-as-needed (k=0.12),-1,4.363157481516925
+"jitter 100, loss 30% burst, Kalman",M1 two-state,Oracle (re-tuned),-1,4.148400122443624
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on M1),0,3.890643842714479
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on M1),1,3.893252711421389
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on M1),2,3.9028053751082643
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on M1),3,3.8953374877315734
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on M1),4,3.9191321876881844
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on M1),5,3.899313249160267
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on M1),6,3.9246602186204123
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on M1),7,3.880117294415706
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on mix),0,3.9240954326900326
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on mix),1,3.887657698854549
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on mix),2,3.8931838637549028
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on mix),3,3.9229824155129944
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on mix),4,3.8806443804893926
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on mix),5,3.880791341213297
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on mix),6,3.890801680488603
+"jitter 100, loss 30% burst, Kalman",M1 two-state,RL coach (trained on mix),7,3.8780133857467147
+"jitter 100, loss 30% burst, Kalman",M2 one-state,No help,-1,4.708895706887685
+"jitter 100, loss 30% burst, Kalman",M2 one-state,Always help (0.9),-1,8.427555082194973
+"jitter 100, loss 30% burst, Kalman",M2 one-state,Fading (0.35->0),-1,3.4521194775040387
+"jitter 100, loss 30% burst, Kalman",M2 one-state,Assist-as-needed (k=0.12),-1,3.597883848506682
+"jitter 100, loss 30% burst, Kalman",M2 one-state,Oracle (re-tuned),-1,3.4414506857365503
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on M1),0,3.2350919620073397
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on M1),1,3.2391005371931727
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on M1),2,3.242329097788262
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on M1),3,3.2386939296405304
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on M1),4,3.250082168324397
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on M1),5,3.2390436692293085
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on M1),6,3.2557607965885738
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on M1),7,3.229484986698677
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on mix),0,3.2581475612101096
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on mix),1,3.23484207795867
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on mix),2,3.2358626021075008
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on mix),3,3.254510977740135
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on mix),4,3.228369927780298
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on mix),5,3.2292431200074128
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on mix),6,3.235855916933324
+"jitter 100, loss 30% burst, Kalman",M2 one-state,RL coach (trained on mix),7,3.228522851669739
+"jitter 100, loss 30% burst, Kalman",M3 reliance,No help,-1,4.617733711190095
+"jitter 100, loss 30% burst, Kalman",M3 reliance,Always help (0.9),-1,8.4785028184984
+"jitter 100, loss 30% burst, Kalman",M3 reliance,Fading (0.35->0),-1,3.3620323934550655
+"jitter 100, loss 30% burst, Kalman",M3 reliance,Assist-as-needed (k=0.12),-1,3.527764641388454
+"jitter 100, loss 30% burst, Kalman",M3 reliance,Oracle (re-tuned),-1,3.3666769944342105
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on M1),0,3.1642803706597804
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on M1),1,3.157128347579955
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on M1),2,3.1792462570599542
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on M1),3,3.171983337398912
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on M1),4,3.1791695140894123
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on M1),5,3.1703509384988564
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on M1),6,3.1766907353506384
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on M1),7,3.149758771920912
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on mix),0,3.1681399487266586
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on mix),1,3.154870363960966
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on mix),2,3.152960087862332
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on mix),3,3.1713560990835687
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on mix),4,3.150764325927545
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on mix),5,3.1447901303837202
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on mix),6,3.155280695575641
+"jitter 100, loss 30% burst, Kalman",M3 reliance,RL coach (trained on mix),7,3.14389475201337
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,No help,-1,6.913626367830117
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,Always help (0.9),-1,2.719407819147299
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,Fading (0.35->0),-1,3.803251163111938
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,Assist-as-needed (k=0.12),-1,4.095554935472014
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,Oracle (re-tuned),-1,2.719407819147299
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),0,3.7317173055821526
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),1,3.7760286517002304
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),2,3.7215435331876687
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),3,3.720533574844467
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),4,3.7580276354705826
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),5,3.732566317807395
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),6,3.7710752506780203
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on M1),7,3.7486498218104454
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),0,3.8489452528922112
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),1,3.789170925494539
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),2,3.7879260074821364
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),3,3.798103566330066
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),4,3.757636041143472
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),5,3.784451487485007
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),6,3.7695336802425663
+"jitter 100, loss 30% burst, Kalman",M4 learns from demonstrations,RL coach (trained on mix),7,3.7876187554944027

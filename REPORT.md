@@ -97,3 +97,44 @@ Findings (see `fig3_network_link.png`, `netlink_results.csv`, `netlink_blackout.
 - The shield helped extrapolation (46% to 22% at 600 ms) and did nothing for hold and the buffer, which already stop. It made the Kalman receiver worse at 600 to 1000 ms, because stopping is a worse guess than predicting a smooth reference. A simple "stop" shield gives no guarantee here, because the target keeps moving while the arm waits.
 
 Limits: the learned coach from stage 1 is not yet in this loop, this stage uses fixed help and skill; one operator setting; one seed set per cell and no significance tests; the link is a statistical model, not a recorded or ns-3 trace; the 10 cm threshold and 300 ms stop time are my choices. No embedded timing was measured.
+
+## Stage 3: the stage-1 coaches on a lossy link, with no retraining (linkcoach.py)
+
+I rebuilt the skill-by-help error table through the lossy-link simulation (stage 2) for three links, and re-ran the existing coaches (trained on plain delay) and all baselines on those tables. Mean one-week-later unaided error (cm), 600 simulated learners per model, 8 coach seeds, tuned baselines as before:
+
+| Learner models | Link | Fading | Assist-as-needed | RL (M1-trained) | RL (mixed) | Oracle |
+|---|---|---|---|---|---|---|
+| M1 to M3 | plain 100 ms delay | 3.79 | 3.84 | 3.65 | 3.64 | 3.78 |
+| M1 to M3 | jitter 50, 20% bursts, hold | 3.93 | 4.12 | 3.80 | 3.81 | 3.95 |
+| M1 to M3 | jitter 50, 20% bursts, Kalman | 3.60 | 3.76 | 3.42 | 3.41 | 3.60 |
+| M1 to M3 | jitter 100, 30% bursts, Kalman | 3.65 | 3.83 | 3.44 | 3.43 | 3.65 |
+| M4 (held out) | plain 100 ms delay | 3.97 | 4.13 | 3.92 | 3.96 | 2.98 |
+| M4 (held out) | jitter 100, 30% bursts, Kalman | 3.80 | 4.10 | 3.75 | 3.79 | 2.72 |
+
+- On M1 to M3 the M1-trained coach stayed below assist-as-needed on every link, by 4.9% on the plain delay and by 7.8% to 10.2% on the lossy links, with no retraining.
+- It was 3.4% to 5.8% below the oracle at this delay. Earlier, averaged over all five delays, I reported it as matching the oracle within about 2%; the two results are not in conflict only if you remember that this table is one delay slot and the oracle is a family of simple rules.
+- The Kalman receiver lowered every policy's error against the hold receiver on the same link (for example 3.42 against 3.80 for the M1-trained coach), so the link receiver mattered more than the coach choice.
+- The held-out M4 gap remained: the coach was about 38% worse than the oracle on the hardest link (3.75 against 2.72).
+
+Limits: the link only enters the coaching simulation through the error table, so this tests the coach's sensitivity to the table, not a coach acting inside a live packet loop. The learner models are unchanged assumptions. No significance tests. Data: `link_coach_results.csv`, `link_tables.npy`.
+
+## Stage 4: a bounded shield (shield.py)
+
+Stage 2 scored "safety" as a tracking error over 10 cm, which is a task metric. Here safety means no lurch: a run lurches if any joint exceeds 1.55 rad/s, which is 2 times the nominal path's peak joint speed (0.77 rad/s). The threshold was fixed before the runs. Three shields on a link with 5% bursty loss, 50 ms jitter and one random blackout per run, 200 runs per cell: none; the stop-shield (stop after 300 ms of silence); and a bounded shield (extrapolation fades out over 800 ms and the command changes by at most 1.2 rad/s).
+
+Design note: I first set the slew limit to 2 rad/s, which was above the lurch threshold, so it could not pass. I lowered it to 1.2 rad/s after seeing that. The result below uses 1.2 rad/s.
+
+| Blackout | Receiver | Lurch runs: none / stop / bounded | RMS error cm: none / bounded | Runs over 10 cm: none / bounded |
+|---|---|---|---|---|
+| 0 ms | Kalman | 66% / 66% / 0% | 1.24 / 1.28 | 0% / 0% |
+| 300 ms | Kalman | 88% / 93% / 0% | 1.38 / 1.59 | 0% / 0% |
+| 600 ms | Kalman | 98% / 100% / 0% | 1.90 / 3.09 | 3% / 10% |
+| 600 ms | extrapolation | 100% / 100% / 0% | 3.41 / 3.13 | 46% / 16% |
+| 600 ms | hold | 100% / 100% / 0% | 2.74 / 3.54 | 12% / 28% |
+
+- The speed bound holds by construction, because the command cannot change faster than the slew limit. It is not a surprising result. The useful part is the cost.
+- Without any shield, the Kalman receiver exceeded the lurch threshold in 66% of runs even with no blackout, because velocity corrections jump when packets arrive in bursts. The stop-shield did not help with this.
+- The cost of the bound is tracking: at 600 ms the Kalman receiver's RMS error rose from 1.90 to 3.09 cm and its share of runs over 10 cm from 3% to 10%. For hold the bounded shield made things worse on both measures. For extrapolation it improved both.
+- At a 1000 ms blackout no strategy or shield kept the hand near the path. A shield bounds speed, not task success.
+
+Limits: the guarantee is on commanded speed in this linear plant model, not a verified safety proof; one operator setting and one seed set; thresholds are my choices; the slew limit was changed after a first run. Data: `shield_results.csv`.
