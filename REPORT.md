@@ -68,3 +68,20 @@ My explanation, which I have **not tested**, is that error alone cannot reveal w
 ## 6. Reproduce
 
 See `README.md`. All runs are seeded; a spot-check recomputation matched the saved results to six decimals.
+
+## Follow-up: does an unaided probe trial fix the held-out model? (probe.py)
+
+Hypothesis from the first study: error alone cannot tell whether help is teaching or harming, so a coach that also sees the person's unaided error should do better on the held-out model M4.
+
+Test: every 10th trial the robot gives no help (a probe). Two coaches, trained on M1+M2+M3 only at 100 ms, 6 seeds each. "Probe-aware" sees the last probe error and the time since it. "Probe-blind" pays for the same probe trials but cannot see them. Mean one-week-later unaided error (cm), averaged over 0 to 400 ms:
+
+| Model | Oracle | Mix coach (no probes) | Probe-blind | Probe-aware |
+|---|---|---|---|---|
+| M1 | 5.11 | 5.31 | 5.63 | 5.80 |
+| M2 | 4.28 | 4.37 | 4.62 | 4.79 |
+| M3 | 4.71 | 4.72 | 4.92 | 5.08 |
+| M4 (held out) | 3.46 | 4.61 | 4.80 | 4.91 |
+
+Result: the hypothesis is not supported in this form. Probe-aware was not better than probe-blind on any model (M4: 4.91 against 4.80, with per-seed means from 4.81 to 5.01 for aware and 4.69 to 4.95 for blind). Forced probes cost about 0.3 to 0.5 cm on M1 to M3.
+
+Possible explanation (untested): training contains no world where "keep helping when unaided error stays high" is the right response, so there is nothing for the coach to learn to do with the probe information. The information is available, but the training set gives no reason to use it. Testing this would need a coach trained with M4-like learners, which would no longer be a held-out test. Other limits: fixed probe schedule, one training delay, 6 seeds, no significance test. Data: `probe_results.csv`, `probe_weights.npy`.

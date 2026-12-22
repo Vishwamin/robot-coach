@@ -42,6 +42,7 @@ Replace the fixed delay with a simulated wireless link (delay, jitter, packet lo
 - "Always help" on M1 at 100 ms: practice error 0.82 cm, but unaided error a week later 8.08 cm, against 5.23 cm with no help. Low error during practice is not learning.
 - The RL coach trained on M1 had 14.8% lower week-later error than assist-as-needed on M1 to M3, and 25% lower at 300 to 400 ms. It matched the oracle simple rule within seed noise, not beat it.
 - On the held-out model M4 (learns from demonstrations) the coach was about 30% worse than the oracle. It still beat the once-tuned fading and assist-as-needed rules. Mixed training did not fix this.
+- Follow-up: giving the coach unaided probe trials did **not** close the gap on the held-out model (see `REPORT.md`). Training data, not missing information alone, seems to be the limit. Untested.
 - Simulation only. The learner constants are assumptions, 8 seeds (3 for leave-one-out), no significance tests. See `REPORT.md` for the full limitations.
 
 ## Watch it
@@ -62,6 +63,7 @@ Replace the fixed delay with a simulated wireless link (delay, jitter, packet lo
 | `loo.py` | Leave-one-model-out training; writes `loo_results.csv` |
 | `watch.py` | Animates one learner at three help levels; writes `watch.mp4`, `watch.gif` |
 | `viewer.html` | Interactive sliders for delay, skill and help |
+| `probe.py` | Follow-up: coach that can see unaided probe trials; writes `probe_results.csv` |
 | `plots.py` | Draws `fig1_week_later_error.png`, `fig2_transfer.png`, `transfer_summary.csv` |
 
 ## Run
