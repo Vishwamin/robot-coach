@@ -85,3 +85,15 @@ Test: every 10th trial the robot gives no help (a probe). Two coaches, trained o
 Result: the hypothesis is not supported in this form. Probe-aware was not better than probe-blind on any model (M4: 4.91 against 4.80, with per-seed means from 4.81 to 5.01 for aware and 4.69 to 4.95 for blind). Forced probes cost about 0.3 to 0.5 cm on M1 to M3.
 
 Possible explanation (untested): training contains no world where "keep helping when unaided error stays high" is the right response, so there is nothing for the coach to learn to do with the probe information. The information is available, but the training set gives no reason to use it. Testing this would need a coach trained with M4-like learners, which would no longer be a held-out test. Other limits: fixed probe schedule, one training delay, 6 seeds, no significance test. Data: `probe_results.csv`, `probe_weights.npy`.
+
+## Stage 2: the command travels over a lossy, jittery link (netlink.py)
+
+Setup: 100 ms base delay, exponential jitter (0, 50, 100 ms), packet loss 0 to 30% (independent or bursty), out-of-order arrival. Operator skill 0.6, expert help 0.5, 200 runs per cell, same noise and network for every strategy. Receiver strategies: hold the last packet; straight-line extrapolation; a constant-velocity Kalman filter on the packet stream predicted forward by packet age; a playout buffer. The Kalman parameters were chosen on separate seeds (loss 10%, jitter 50 ms). Optional shield: stop if the newest packet is over 300 ms old, and limit the command to 0.4 rad from the current angle.
+
+Findings (see `fig3_network_link.png`, `netlink_results.csv`, `netlink_blackout.csv`):
+- With bursty loss and 50 ms jitter the Kalman receiver had the lowest RMS error at every loss level: 1.28 cm at 0% loss against 1.52 for hold, 1.78 for extrapolation and 2.00 for the buffer, and 1.37 cm at 30% bursty loss against 1.73, 2.28 and 2.20. Under the harshest link (30% bursts, 100 ms jitter) hold and Kalman were equal (1.47 and 1.50).
+- Naive extrapolation was the worst under bursty loss, because it amplifies tremor noise over the packet age.
+- Blackout stress test (5% bursty loss, 50 ms jitter, one random outage per run): at 600 ms the share of runs whose peak deviation exceeded 10 cm was 3% for Kalman, 12% for hold, 36% for the buffer and 46% for extrapolation. At 1000 ms every strategy failed in most runs.
+- The shield helped extrapolation (46% to 22% at 600 ms) and did nothing for hold and the buffer, which already stop. It made the Kalman receiver worse at 600 to 1000 ms, because stopping is a worse guess than predicting a smooth reference. A simple "stop" shield gives no guarantee here, because the target keeps moving while the arm waits.
+
+Limits: the learned coach from stage 1 is not yet in this loop, this stage uses fixed help and skill; one operator setting; one seed set per cell and no significance tests; the link is a statistical model, not a recorded or ns-3 trace; the 10 cm threshold and 300 ms stop time are my choices. No embedded timing was measured.

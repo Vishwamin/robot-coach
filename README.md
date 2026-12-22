@@ -1,5 +1,7 @@
 # Robot coach robustness study
 
+*Vishwamin Patha, B.Tech ECE (2026), MGIT Hyderabad. A simulation study, December 2026.*
+
 ## Why this project
 
 Robots that help a person learn a motor skill (rehabilitation arms, surgical trainers, teleoperated tools) face a trap. The more the robot helps, the better the learner looks during practice, but the less the learner may actually learn. A shared-control robot also works through a communication link, so every command arrives late. Delay makes the human's job harder and tempts a system to help more.
@@ -27,7 +29,7 @@ It is simulation only. The learner models are my assumptions, not data from peop
 
 ## Where it goes next (planned, not built)
 
-Replace the fixed delay with a simulated wireless link (delay, jitter, packet loss), add a delay-aware estimator (Kalman filter or Smith predictor) and a runtime safety monitor that overrides the coach, and check embedded feasibility such as fixed-point arithmetic and sampling-rate budget on a microcontroller-class timing model.
+Stage 2 (link, estimator, basic shield) is built in `netlink.py`. Still to do: put the learned coach inside the lossy-link loop, a shield with a real safety bound, and check embedded feasibility such as fixed-point arithmetic and sampling-rate budget on a microcontroller-class timing model.
 
 ![Same arm, same shaky operator, 300 ms control delay, three levels of expert help](watch.gif)
 
@@ -42,7 +44,10 @@ Replace the fixed delay with a simulated wireless link (delay, jitter, packet lo
 - "Always help" on M1 at 100 ms: practice error 0.82 cm, but unaided error a week later 8.08 cm, against 5.23 cm with no help. Low error during practice is not learning.
 - The RL coach trained on M1 had 14.8% lower week-later error than assist-as-needed on M1 to M3, and 25% lower at 300 to 400 ms. It matched the oracle simple rule within seed noise, not beat it.
 - On the held-out model M4 (learns from demonstrations) the coach was about 30% worse than the oracle. It still beat the once-tuned fading and assist-as-needed rules. Mixed training did not fix this.
+![Network link results: receiver strategies and blackout stress test](fig3_network_link.png)
+
 - Follow-up: giving the coach unaided probe trials did **not** close the gap on the held-out model (see `REPORT.md`). Training data, not missing information alone, seems to be the limit. Untested.
+- Stage 2 (network link): a Kalman receiver on the packet stream kept error lowest under jitter and bursty loss, and was the most robust to a 600 ms blackout. A simple stop-shield helped naive extrapolation but hurt the Kalman receiver. See `fig3_network_link.png`.
 - Simulation only. The learner constants are assumptions, 8 seeds (3 for leave-one-out), no significance tests. See `REPORT.md` for the full limitations.
 
 ## Watch it
@@ -64,6 +69,7 @@ Replace the fixed delay with a simulated wireless link (delay, jitter, packet lo
 | `watch.py` | Animates one learner at three help levels; writes `watch.mp4`, `watch.gif` |
 | `viewer.html` | Interactive sliders for delay, skill and help |
 | `probe.py` | Follow-up: coach that can see unaided probe trials; writes `probe_results.csv` |
+| `netlink.py` | Stage 2: lossy, jittery link, four receiver strategies, safety shield; writes `netlink_results.csv`, `netlink_blackout.csv` |
 | `plots.py` | Draws `fig1_week_later_error.png`, `fig2_transfer.png`, `transfer_summary.csv` |
 
 ## Run
