@@ -1,7 +1,5 @@
 # Robot coach robustness study
 
-*Vishwamin Patha, B.Tech ECE (2026), MGIT Hyderabad. A simulation study, December 2026.*
-
 ## Why this project
 
 Robots that help a person learn a motor skill (rehabilitation arms, surgical trainers, teleoperated tools) face a trap. The more the robot helps, the better the learner looks during practice, but the less the learner may actually learn. A shared-control robot also works through a communication link, so every command arrives late. Delay makes the human's job harder and tempts a system to help more.
