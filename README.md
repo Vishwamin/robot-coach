@@ -33,6 +33,12 @@ Stage 2 (link, estimator, basic shield) is built in `netlink.py`. Still to do: p
 
 *Same two-link arm, same shaky operator, 300 ms control delay. Left to right: no help (7.7 cm path error), light help (5.4 cm), heavy help (1.1 cm). Heavy help wins during practice, but the study measures unaided error one simulated week later.*
 
+## Demo: what happens when the link drops
+
+![Naive receiver against Kalman receiver with bounded shield, through a 0.6 s link blackout](demo_link.gif)
+
+*Same operator, same lossy link (100 ms delay, 10% bursty loss, 50 ms jitter), one 0.6 s blackout (shaded). Left: hold the last packet, no shield. When packets resume the arm lurches at 4.2 rad/s. Right: Kalman receiver with the bounded shield, capped at 1.2 rad/s. In this single run the shielded arm's RMS error is slightly higher (3.2 against 3.0 cm), so the shield buys smoothness, not accuracy. The statistics over 200 runs per case are in `REPORT.md` (stage 4). Reproduce with `python3 demo_link.py`.*
+
 ## Headline results
 
 ![Week-later unaided error by policy and delay](fig1_week_later_error.png)
@@ -49,6 +55,10 @@ Stage 2 (link, estimator, basic shield) is built in `netlink.py`. Still to do: p
 - Stage 3: coaches trained on plain delay, tested unchanged on lossy-link tables, kept beating assist-as-needed (by 8% to 10% on the lossy links) and the held-out-model gap stayed. The receiver (Kalman against hold) changed error more than the choice of coach.
 - Stage 4 (shield): a bounded shield (fading prediction plus a command slew limit) removed joint-speed lurches in every tested case, at a cost in tracking error. Without any shield the Kalman receiver lurched in two thirds of runs even with no blackout. See `REPORT.md`.
 - Simulation only. The learner constants are assumptions, 8 seeds (3 for leave-one-out), no significance tests. See `REPORT.md` for the full limitations.
+
+## ROS 2 version
+
+`ros2_ws/src/delay_arm` splits the link study into ROS 2 nodes (operator, link emulator, Kalman receiver with bounded shield, arm) plus a launch file and URDF. The ROS-free core was checked against the Python study (`selftest.py`: 1.26, 1.54 and 1.29 cm against 1.26, 1.50 and 1.28 cm). The nodes built and ran on ROS 2 Humble (lap RMS error about 1.1 to 1.9 cm at 10% bursty loss, 50 ms jitter, one run). No ROS 2 strategy comparison has been done yet. See `ros2_ws/README_ROS2.md`.
 
 ## Watch it
 
@@ -72,6 +82,8 @@ Stage 2 (link, estimator, basic shield) is built in `netlink.py`. Still to do: p
 | `netlink.py` | Stage 2: lossy, jittery link, four receiver strategies, safety shield; writes `netlink_results.csv`, `netlink_blackout.csv` |
 | `linkcoach.py` | Stage 3: tests the stage-1 coaches on lossy-link error tables; writes `link_coach_results.csv` |
 | `shield.py` | Stage 4: none vs stop vs bounded shield under blackouts; writes `shield_results.csv` |
+| `ros2_ws/` | ROS 2 package: nodes, launch file, URDF, ROS-free core and self-test |
+| `demo_link.py` | Side-by-side blackout demo; writes `demo_link.gif`, `demo_link.mp4` |
 | `plots.py` | Draws `fig1_week_later_error.png`, `fig2_transfer.png`, `transfer_summary.csv` |
 
 ## Run
