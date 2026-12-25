@@ -1,0 +1,463 @@
+kind,x,delay_ms,policy,seed,week
+alpha,0.0,100,No help,-1,4.349993898229462
+alpha,0.0,100,Always help (0.9),-1,7.99988368920156
+alpha,0.0,100,Fading (once tuned),-1,3.704272866649885
+alpha,0.0,100,Assist-as-needed (once tuned),-1,3.737931313491217
+alpha,0.0,100,Oracle (re-tuned per cell),-1,3.7015027828452807
+alpha,0.0,100,RL coach (trained on M1),0,3.558029685702552
+alpha,0.0,100,RL coach (trained on M1),1,3.565167541731885
+alpha,0.0,100,RL coach (trained on M1),2,3.5622046649344594
+alpha,0.0,100,RL coach (trained on M1),3,3.559257161732394
+alpha,0.0,100,RL coach (trained on M1),4,3.5730994525529285
+alpha,0.0,100,RL coach (trained on M1),5,3.5622638703066665
+alpha,0.0,100,RL coach (trained on M1),6,3.5831320968936553
+alpha,0.0,100,RL coach (trained on M1),7,3.5555972350118856
+alpha,0.0,100,RL coach (trained on mix),0,3.585438445576419
+alpha,0.0,100,RL coach (trained on mix),1,3.5563506732542494
+alpha,0.0,100,RL coach (trained on mix),2,3.561019719863344
+alpha,0.0,100,RL coach (trained on mix),3,3.585919351709179
+alpha,0.0,100,RL coach (trained on mix),4,3.5516365077338574
+alpha,0.0,100,RL coach (trained on mix),5,3.553860478187417
+alpha,0.0,100,RL coach (trained on mix),6,3.559827503089071
+alpha,0.0,100,RL coach (trained on mix),7,3.552305425239991
+alpha,0.25,100,No help,-1,4.688123730271192
+alpha,0.25,100,Always help (0.9),-1,6.048743894855712
+alpha,0.25,100,Fading (once tuned),-1,3.7453687250816174
+alpha,0.25,100,Assist-as-needed (once tuned),-1,3.808459860380035
+alpha,0.25,100,Oracle (re-tuned per cell),-1,3.74201796883202
+alpha,0.25,100,RL coach (trained on M1),0,3.607487918195365
+alpha,0.25,100,RL coach (trained on M1),1,3.622253343125427
+alpha,0.25,100,RL coach (trained on M1),2,3.6092927630516156
+alpha,0.25,100,RL coach (trained on M1),3,3.6067785375298413
+alpha,0.25,100,RL coach (trained on M1),4,3.6269081530038805
+alpha,0.25,100,RL coach (trained on M1),5,3.611707945794327
+alpha,0.25,100,RL coach (trained on M1),6,3.639033755066659
+alpha,0.25,100,RL coach (trained on M1),7,3.608376111576325
+alpha,0.25,100,RL coach (trained on mix),0,3.651990396250373
+alpha,0.25,100,RL coach (trained on mix),1,3.6134719329894764
+alpha,0.25,100,RL coach (trained on mix),2,3.6195587173914148
+alpha,0.25,100,RL coach (trained on mix),3,3.6461640405030082
+alpha,0.25,100,RL coach (trained on mix),4,3.60518719884664
+alpha,0.25,100,RL coach (trained on mix),5,3.6114397615151037
+alpha,0.25,100,RL coach (trained on mix),6,3.6147899514743465
+alpha,0.25,100,RL coach (trained on mix),7,3.610322471199403
+alpha,0.5,100,No help,-1,5.137937387321269
+alpha,0.5,100,Always help (0.9),-1,4.64792400330854
+alpha,0.5,100,Fading (once tuned),-1,3.8070617248207643
+alpha,0.5,100,Assist-as-needed (once tuned),-1,3.9046036511047055
+alpha,0.5,100,Oracle (re-tuned per cell),-1,3.788617102528675
+alpha,0.5,100,RL coach (trained on M1),0,3.6810501281208645
+alpha,0.5,100,RL coach (trained on M1),1,3.706656978290041
+alpha,0.5,100,RL coach (trained on M1),2,3.678821734472896
+alpha,0.5,100,RL coach (trained on M1),3,3.676623798135468
+alpha,0.5,100,RL coach (trained on M1),4,3.706953123892463
+alpha,0.5,100,RL coach (trained on M1),5,3.685713180650429
+alpha,0.5,100,RL coach (trained on M1),6,3.7216945588590216
+alpha,0.5,100,RL coach (trained on M1),7,3.6868001701539854
+alpha,0.5,100,RL coach (trained on mix),0,3.7484852423364767
+alpha,0.5,100,RL coach (trained on mix),1,3.6987913989630594
+alpha,0.5,100,RL coach (trained on mix),2,3.7064369056115654
+alpha,0.5,100,RL coach (trained on mix),3,3.734422493694377
+alpha,0.5,100,RL coach (trained on mix),4,3.685222774599862
+alpha,0.5,100,RL coach (trained on mix),5,3.697096953916369
+alpha,0.5,100,RL coach (trained on mix),6,3.696777680224767
+alpha,0.5,100,RL coach (trained on mix),7,3.696678706855159
+alpha,0.75,100,No help,-1,5.673154332614265
+alpha,0.75,100,Always help (0.9),-1,3.753208575700645
+alpha,0.75,100,Fading (once tuned),-1,3.8922898699718074
+alpha,0.75,100,Assist-as-needed (once tuned),-1,4.03253861361075
+alpha,0.75,100,Oracle (re-tuned per cell),-1,3.753208575700645
+alpha,0.75,100,RL coach (trained on M1),0,3.7870700509950743
+alpha,0.75,100,RL coach (trained on M1),1,3.825274793408569
+alpha,0.75,100,RL coach (trained on M1),2,3.7791261823735507
+alpha,0.75,100,RL coach (trained on M1),3,3.7775120716637587
+alpha,0.75,100,RL coach (trained on M1),4,3.820098360544707
+alpha,0.75,100,RL coach (trained on M1),5,3.7918895669974138
+alpha,0.75,100,RL coach (trained on M1),6,3.8365548667838643
+alpha,0.75,100,RL coach (trained on M1),7,3.7990265484108505
+alpha,0.75,100,RL coach (trained on mix),0,3.8864844939717798
+alpha,0.75,100,RL coach (trained on mix),1,3.8205962064739536
+alpha,0.75,100,RL coach (trained on mix),2,3.829590822484744
+alpha,0.75,100,RL coach (trained on mix),3,3.8587375648862903
+alpha,0.75,100,RL coach (trained on mix),4,3.7998005235196586
+alpha,0.75,100,RL coach (trained on mix),5,3.8194810222731714
+alpha,0.75,100,RL coach (trained on mix),6,3.8124751815781126
+alpha,0.75,100,RL coach (trained on mix),7,3.8198774122954107
+alpha,1.0,100,No help,-1,6.256895605584207
+alpha,1.0,100,Always help (0.9),-1,3.053499084929133
+alpha,1.0,100,Fading (once tuned),-1,4.0118476743036195
+alpha,1.0,100,Assist-as-needed (once tuned),-1,4.198759703683679
+alpha,1.0,100,Oracle (re-tuned per cell),-1,3.053499084929133
+alpha,1.0,100,RL coach (trained on M1),0,3.93304453413877
+alpha,1.0,100,RL coach (trained on M1),1,3.9896009514126725
+alpha,1.0,100,RL coach (trained on M1),2,3.9168716059909343
+alpha,1.0,100,RL coach (trained on M1),3,3.9158515705319874
+alpha,1.0,100,RL coach (trained on M1),4,3.9775718917429854
+alpha,1.0,100,RL coach (trained on M1),5,3.9387837256343374
+alpha,1.0,100,RL coach (trained on M1),6,3.994503025085606
+alpha,1.0,100,RL coach (trained on M1),7,3.9540320679485945
+alpha,1.0,100,RL coach (trained on mix),0,4.081914133609081
+alpha,1.0,100,RL coach (trained on mix),1,3.9934642320005236
+alpha,1.0,100,RL coach (trained on mix),2,4.003519971379707
+alpha,1.0,100,RL coach (trained on mix),3,4.032759262792464
+alpha,1.0,100,RL coach (trained on mix),4,3.9599747700262666
+alpha,1.0,100,RL coach (trained on mix),5,3.9919373462687098
+alpha,1.0,100,RL coach (trained on mix),6,3.9735576553691985
+alpha,1.0,100,RL coach (trained on mix),7,3.9937757549825625
+alpha,1.5,100,No help,-1,7.2079471515759375
+alpha,1.5,100,Always help (0.9),-1,2.055655260919199
+alpha,1.5,100,Fading (once tuned),-1,4.387818157577351
+alpha,1.5,100,Assist-as-needed (once tuned),-1,4.636059113686874
+alpha,1.5,100,Oracle (re-tuned per cell),-1,2.055655260919199
+alpha,1.5,100,RL coach (trained on M1),0,4.374829803588401
+alpha,1.5,100,RL coach (trained on M1),1,4.477087078872837
+alpha,1.5,100,RL coach (trained on M1),2,4.329006091452419
+alpha,1.5,100,RL coach (trained on M1),3,4.32870804640248
+alpha,1.5,100,RL coach (trained on M1),4,4.458144045665572
+alpha,1.5,100,RL coach (trained on M1),5,4.383982242898399
+alpha,1.5,100,RL coach (trained on M1),6,4.462934516158789
+alpha,1.5,100,RL coach (trained on M1),7,4.421526665795221
+alpha,1.5,100,RL coach (trained on mix),0,4.632007566565148
+alpha,1.5,100,RL coach (trained on mix),1,4.518177921705789
+alpha,1.5,100,RL coach (trained on mix),2,4.523342063672341
+alpha,1.5,100,RL coach (trained on mix),3,4.542945645054831
+alpha,1.5,100,RL coach (trained on mix),4,4.450644003312737
+alpha,1.5,100,RL coach (trained on mix),5,4.5133430722001915
+alpha,1.5,100,RL coach (trained on mix),6,4.460080344542293
+alpha,1.5,100,RL coach (trained on mix),7,4.518387806655625
+kappa,0.25,100,No help,-1,7.238068719404564
+kappa,0.25,100,Always help (0.9),-1,7.9999078284120655
+kappa,0.25,100,Fading (once tuned),-1,6.56535791528396
+kappa,0.25,100,Assist-as-needed (once tuned),-1,6.530271994022355
+kappa,0.25,100,Oracle (re-tuned per cell),-1,6.349857913812101
+kappa,0.25,100,RL coach (trained on M1),0,6.411849105656755
+kappa,0.25,100,RL coach (trained on M1),1,6.474915603997026
+kappa,0.25,100,RL coach (trained on M1),2,6.389361181578247
+kappa,0.25,100,RL coach (trained on M1),3,6.381706027488537
+kappa,0.25,100,RL coach (trained on M1),4,6.497314324314737
+kappa,0.25,100,RL coach (trained on M1),5,6.432287884506658
+kappa,0.25,100,RL coach (trained on M1),6,6.493410433386304
+kappa,0.25,100,RL coach (trained on M1),7,6.429486348710045
+kappa,0.25,100,RL coach (trained on mix),0,6.574325717985682
+kappa,0.25,100,RL coach (trained on mix),1,6.482564753306932
+kappa,0.25,100,RL coach (trained on mix),2,6.4966034380919755
+kappa,0.25,100,RL coach (trained on mix),3,6.5468820209228795
+kappa,0.25,100,RL coach (trained on mix),4,6.441785830877858
+kappa,0.25,100,RL coach (trained on mix),5,6.47429593678814
+kappa,0.25,100,RL coach (trained on mix),6,6.450592097307839
+kappa,0.25,100,RL coach (trained on mix),7,6.475902215989407
+kappa,0.5,100,No help,-1,6.304669292452986
+kappa,0.5,100,Always help (0.9),-1,7.999899781390313
+kappa,0.5,100,Fading (once tuned),-1,4.953522120731208
+kappa,0.5,100,Assist-as-needed (once tuned),-1,5.03413210485458
+kappa,0.5,100,Oracle (re-tuned per cell),-1,4.850077260543736
+kappa,0.5,100,RL coach (trained on M1),0,4.8067035736096235
+kappa,0.5,100,RL coach (trained on M1),1,4.86263202613583
+kappa,0.5,100,RL coach (trained on M1),2,4.795975356521885
+kappa,0.5,100,RL coach (trained on M1),3,4.790082512831809
+kappa,0.5,100,RL coach (trained on M1),4,4.872667548594997
+kappa,0.5,100,RL coach (trained on M1),5,4.819350856467493
+kappa,0.5,100,RL coach (trained on M1),6,4.881796540310614
+kappa,0.5,100,RL coach (trained on M1),7,4.81845669087758
+kappa,0.5,100,RL coach (trained on mix),0,4.974373729832621
+kappa,0.5,100,RL coach (trained on mix),1,4.865982240994992
+kappa,0.5,100,RL coach (trained on mix),2,4.8756418503226095
+kappa,0.5,100,RL coach (trained on mix),3,4.933263324670224
+kappa,0.5,100,RL coach (trained on mix),4,4.824950239081254
+kappa,0.5,100,RL coach (trained on mix),5,4.855207268374451
+kappa,0.5,100,RL coach (trained on mix),6,4.84197935874929
+kappa,0.5,100,RL coach (trained on mix),7,4.856096948364015
+kappa,1.0,100,No help,-1,4.349993898229462
+kappa,1.0,100,Always help (0.9),-1,7.99988368920156
+kappa,1.0,100,Fading (once tuned),-1,3.704272866649885
+kappa,1.0,100,Assist-as-needed (once tuned),-1,3.737931313491217
+kappa,1.0,100,Oracle (re-tuned per cell),-1,3.7015027828452807
+kappa,1.0,100,RL coach (trained on M1),0,3.558029685702552
+kappa,1.0,100,RL coach (trained on M1),1,3.565167541731885
+kappa,1.0,100,RL coach (trained on M1),2,3.5622046649344594
+kappa,1.0,100,RL coach (trained on M1),3,3.559257161732394
+kappa,1.0,100,RL coach (trained on M1),4,3.5730994525529285
+kappa,1.0,100,RL coach (trained on M1),5,3.5622638703066665
+kappa,1.0,100,RL coach (trained on M1),6,3.5831320968936553
+kappa,1.0,100,RL coach (trained on M1),7,3.5555972350118856
+kappa,1.0,100,RL coach (trained on mix),0,3.585438445576419
+kappa,1.0,100,RL coach (trained on mix),1,3.5563506732542494
+kappa,1.0,100,RL coach (trained on mix),2,3.561019719863344
+kappa,1.0,100,RL coach (trained on mix),3,3.585919351709179
+kappa,1.0,100,RL coach (trained on mix),4,3.5516365077338574
+kappa,1.0,100,RL coach (trained on mix),5,3.553860478187417
+kappa,1.0,100,RL coach (trained on mix),6,3.559827503089071
+kappa,1.0,100,RL coach (trained on mix),7,3.552305425239991
+kappa,2.0,100,No help,-1,3.1278946441338062
+kappa,2.0,100,Always help (0.9),-1,7.999851369839965
+kappa,2.0,100,Fading (once tuned),-1,3.132479496578814
+kappa,2.0,100,Assist-as-needed (once tuned),-1,3.0142661785840157
+kappa,2.0,100,Oracle (re-tuned per cell),-1,3.0013972410682186
+kappa,2.0,100,RL coach (trained on M1),0,3.000128758219326
+kappa,2.0,100,RL coach (trained on M1),1,2.9935854473204495
+kappa,2.0,100,RL coach (trained on M1),2,3.0039625157697945
+kappa,2.0,100,RL coach (trained on M1),3,3.002480169755331
+kappa,2.0,100,RL coach (trained on M1),4,2.999943026801663
+kappa,2.0,100,RL coach (trained on M1),5,3.001258657579848
+kappa,2.0,100,RL coach (trained on M1),6,2.9958372894840615
+kappa,2.0,100,RL coach (trained on M1),7,2.996707655390227
+kappa,2.0,100,RL coach (trained on mix),0,2.9916137376946836
+kappa,2.0,100,RL coach (trained on mix),1,2.990793939332526
+kappa,2.0,100,RL coach (trained on mix),2,2.992733652738488
+kappa,2.0,100,RL coach (trained on mix),3,2.997765086912103
+kappa,2.0,100,RL coach (trained on mix),4,2.9938701029548676
+kappa,2.0,100,RL coach (trained on mix),5,2.991486516619632
+kappa,2.0,100,RL coach (trained on mix),6,2.9906589498878136
+kappa,2.0,100,RL coach (trained on mix),7,2.98984555550126
+kappa,4.0,100,No help,-1,2.7057627960318915
+kappa,4.0,100,Always help (0.9),-1,7.99978632233919
+kappa,4.0,100,Fading (once tuned),-1,2.8195388060294495
+kappa,4.0,100,Assist-as-needed (once tuned),-1,2.6182746495187983
+kappa,4.0,100,Oracle (re-tuned per cell),-1,2.603203628695731
+kappa,4.0,100,RL coach (trained on M1),0,2.683429947007781
+kappa,4.0,100,RL coach (trained on M1),1,2.6734209310260364
+kappa,4.0,100,RL coach (trained on M1),2,2.68519886300608
+kappa,4.0,100,RL coach (trained on M1),3,2.6857316684646837
+kappa,4.0,100,RL coach (trained on M1),4,2.6712495698161707
+kappa,4.0,100,RL coach (trained on M1),5,2.681176441300646
+kappa,4.0,100,RL coach (trained on M1),6,2.662818646103329
+kappa,4.0,100,RL coach (trained on M1),7,2.6813028258928635
+kappa,4.0,100,RL coach (trained on mix),0,2.666837706546618
+kappa,4.0,100,RL coach (trained on mix),1,2.6774686976429187
+kappa,4.0,100,RL coach (trained on mix),2,2.6756629186446745
+kappa,4.0,100,RL coach (trained on mix),3,2.665427041746323
+kappa,4.0,100,RL coach (trained on mix),4,2.681205315155044
+kappa,4.0,100,RL coach (trained on mix),5,2.6795148458407705
+kappa,4.0,100,RL coach (trained on mix),6,2.673466023562339
+kappa,4.0,100,RL coach (trained on mix),7,2.6785897296005072
+alpha,0.0,300,No help,-1,9.445950152841796
+alpha,0.0,300,Always help (0.9),-1,9.859825891832388
+alpha,0.0,300,Fading (once tuned),-1,6.20291473925638
+alpha,0.0,300,Assist-as-needed (once tuned),-1,6.5673881502468765
+alpha,0.0,300,Oracle (re-tuned per cell),-1,4.824718274149953
+alpha,0.0,300,RL coach (trained on M1),0,4.723105375903507
+alpha,0.0,300,RL coach (trained on M1),1,4.980381287431512
+alpha,0.0,300,RL coach (trained on M1),2,4.686198340909412
+alpha,0.0,300,RL coach (trained on M1),3,4.680990947148283
+alpha,0.0,300,RL coach (trained on M1),4,4.918155216129335
+alpha,0.0,300,RL coach (trained on M1),5,4.752485069921536
+alpha,0.0,300,RL coach (trained on M1),6,5.123546095502474
+alpha,0.0,300,RL coach (trained on M1),7,4.802650436688462
+alpha,0.0,300,RL coach (trained on mix),0,5.449269247683071
+alpha,0.0,300,RL coach (trained on mix),1,4.841148658206079
+alpha,0.0,300,RL coach (trained on mix),2,5.016306913557667
+alpha,0.0,300,RL coach (trained on mix),3,5.317033598491701
+alpha,0.0,300,RL coach (trained on mix),4,4.787430131047013
+alpha,0.0,300,RL coach (trained on mix),5,4.923199924197601
+alpha,0.0,300,RL coach (trained on mix),6,4.825434816842664
+alpha,0.0,300,RL coach (trained on mix),7,4.885711016119837
+alpha,0.25,300,No help,-1,9.545250233895258
+alpha,0.25,300,Always help (0.9),-1,7.7554939914117025
+alpha,0.25,300,Fading (once tuned),-1,5.990578180364472
+alpha,0.25,300,Assist-as-needed (once tuned),-1,6.362811760666295
+alpha,0.25,300,Oracle (re-tuned per cell),-1,4.772514863005532
+alpha,0.25,300,RL coach (trained on M1),0,4.723373179846235
+alpha,0.25,300,RL coach (trained on M1),1,4.970964086569825
+alpha,0.25,300,RL coach (trained on M1),2,4.684810655034213
+alpha,0.25,300,RL coach (trained on M1),3,4.68176401854907
+alpha,0.25,300,RL coach (trained on M1),4,4.920013868137324
+alpha,0.25,300,RL coach (trained on M1),5,4.752039814175672
+alpha,0.25,300,RL coach (trained on M1),6,5.088995065422562
+alpha,0.25,300,RL coach (trained on M1),7,4.805236712519917
+alpha,0.25,300,RL coach (trained on mix),0,5.402590946724977
+alpha,0.25,300,RL coach (trained on mix),1,4.8498751962885
+alpha,0.25,300,RL coach (trained on mix),2,5.016890332690029
+alpha,0.25,300,RL coach (trained on mix),3,5.27830673528497
+alpha,0.25,300,RL coach (trained on mix),4,4.793032266424491
+alpha,0.25,300,RL coach (trained on mix),5,4.930725474648025
+alpha,0.25,300,RL coach (trained on mix),6,4.8319047209607
+alpha,0.25,300,RL coach (trained on mix),7,4.895359694517275
+alpha,0.5,300,No help,-1,9.62402920409952
+alpha,0.5,300,Always help (0.9),-1,6.079430478416659
+alpha,0.5,300,Fading (once tuned),-1,5.886712618754059
+alpha,0.5,300,Assist-as-needed (once tuned),-1,6.233458050300341
+alpha,0.5,300,Oracle (re-tuned per cell),-1,4.740383902135391
+alpha,0.5,300,RL coach (trained on M1),0,4.762104319001307
+alpha,0.5,300,RL coach (trained on M1),1,5.008795058289341
+alpha,0.5,300,RL coach (trained on M1),2,4.717335566073006
+alpha,0.5,300,RL coach (trained on M1),3,4.715843490119923
+alpha,0.5,300,RL coach (trained on M1),4,4.9662703609752175
+alpha,0.5,300,RL coach (trained on M1),5,4.7911212354835655
+alpha,0.5,300,RL coach (trained on M1),6,5.111373439269064
+alpha,0.5,300,RL coach (trained on M1),7,4.847996259984312
+alpha,0.5,300,RL coach (trained on mix),0,5.417319579315155
+alpha,0.5,300,RL coach (trained on mix),1,4.901361240457146
+alpha,0.5,300,RL coach (trained on mix),2,5.065703719181451
+alpha,0.5,300,RL coach (trained on mix),3,5.294079576512374
+alpha,0.5,300,RL coach (trained on mix),4,4.840693211870678
+alpha,0.5,300,RL coach (trained on mix),5,4.983540786168936
+alpha,0.5,300,RL coach (trained on mix),6,4.878886565348633
+alpha,0.5,300,RL coach (trained on mix),7,4.947965252882012
+alpha,0.75,300,No help,-1,9.682082942644778
+alpha,0.75,300,Always help (0.9),-1,4.799333017159194
+alpha,0.75,300,Fading (once tuned),-1,5.849611189825543
+alpha,0.75,300,Assist-as-needed (once tuned),-1,6.156717910891491
+alpha,0.75,300,Oracle (re-tuned per cell),-1,4.696812851019339
+alpha,0.75,300,RL coach (trained on M1),0,4.843757005831898
+alpha,0.75,300,RL coach (trained on M1),1,5.087815155235893
+alpha,0.75,300,RL coach (trained on M1),2,4.792226908334103
+alpha,0.75,300,RL coach (trained on M1),3,4.791914586265223
+alpha,0.75,300,RL coach (trained on M1),4,5.052461058458087
+alpha,0.75,300,RL coach (trained on M1),5,4.873731425581927
+alpha,0.75,300,RL coach (trained on M1),6,5.173912061740103
+alpha,0.75,300,RL coach (trained on M1),7,4.934544153789167
+alpha,0.75,300,RL coach (trained on mix),0,5.4921727566697065
+alpha,0.75,300,RL coach (trained on mix),1,4.997875370272402
+alpha,0.75,300,RL coach (trained on mix),2,5.156742131194965
+alpha,0.75,300,RL coach (trained on mix),3,5.360022224360027
+alpha,0.75,300,RL coach (trained on mix),4,4.9333147694949675
+alpha,0.75,300,RL coach (trained on mix),5,5.079293523519432
+alpha,0.75,300,RL coach (trained on mix),6,4.969034288305397
+alpha,0.75,300,RL coach (trained on mix),7,5.043688750129089
+alpha,1.0,300,No help,-1,9.727855720940454
+alpha,1.0,300,Always help (0.9),-1,3.925734274552974
+alpha,1.0,300,Fading (once tuned),-1,5.878100824652459
+alpha,1.0,300,Assist-as-needed (once tuned),-1,6.132871901977581
+alpha,1.0,300,Oracle (re-tuned per cell),-1,3.925734274552974
+alpha,1.0,300,RL coach (trained on M1),0,4.963145323695366
+alpha,1.0,300,RL coach (trained on M1),1,5.205671488613925
+alpha,1.0,300,RL coach (trained on M1),2,4.90585390596882
+alpha,1.0,300,RL coach (trained on M1),3,4.906035330268681
+alpha,1.0,300,RL coach (trained on M1),4,5.176798959624599
+alpha,1.0,300,RL coach (trained on M1),5,4.994827791094763
+alpha,1.0,300,RL coach (trained on M1),6,5.2814285755671
+alpha,1.0,300,RL coach (trained on M1),7,5.057524853078462
+alpha,1.0,300,RL coach (trained on mix),0,5.613413795567752
+alpha,1.0,300,RL coach (trained on mix),1,5.136630488128754
+alpha,1.0,300,RL coach (trained on mix),2,5.290952712922228
+alpha,1.0,300,RL coach (trained on mix),3,5.479957273489521
+alpha,1.0,300,RL coach (trained on mix),4,5.063602452841757
+alpha,1.0,300,RL coach (trained on mix),5,5.215247472649978
+alpha,1.0,300,RL coach (trained on mix),6,5.0969289445745805
+alpha,1.0,300,RL coach (trained on mix),7,5.179866326685408
+alpha,1.5,300,No help,-1,9.79847644257021
+alpha,1.5,300,Always help (0.9),-1,2.810211972723605
+alpha,1.5,300,Fading (once tuned),-1,6.109525920401357
+alpha,1.5,300,Assist-as-needed (once tuned),-1,6.224339881279815
+alpha,1.5,300,Oracle (re-tuned per cell),-1,2.810211972723605
+alpha,1.5,300,RL coach (trained on M1),0,5.327830724068956
+alpha,1.5,300,RL coach (trained on M1),1,5.571712922551621
+alpha,1.5,300,RL coach (trained on M1),2,5.249773299948445
+alpha,1.5,300,RL coach (trained on M1),3,5.249028516004223
+alpha,1.5,300,RL coach (trained on M1),4,5.561525937635162
+alpha,1.5,300,RL coach (trained on M1),5,5.3638797998020955
+alpha,1.5,300,RL coach (trained on M1),6,5.62188472991877
+alpha,1.5,300,RL coach (trained on M1),7,5.429930670380263
+alpha,1.5,300,RL coach (trained on mix),0,5.999303571081379
+alpha,1.5,300,RL coach (trained on mix),1,5.5598376653395105
+alpha,1.5,300,RL coach (trained on mix),2,5.697973636549088
+alpha,1.5,300,RL coach (trained on mix),3,5.8489509693038935
+alpha,1.5,300,RL coach (trained on mix),4,5.460231628901579
+alpha,1.5,300,RL coach (trained on mix),5,5.629011477202359
+alpha,1.5,300,RL coach (trained on mix),6,5.48398207932948
+alpha,1.5,300,RL coach (trained on mix),7,5.594337208892339
+kappa,0.25,300,No help,-1,9.809806675106431
+kappa,0.25,300,Always help (0.9),-1,9.861966568844705
+kappa,0.25,300,Fading (once tuned),-1,9.609267705645454
+kappa,0.25,300,Assist-as-needed (once tuned),-1,9.58173654795538
+kappa,0.25,300,Oracle (re-tuned per cell),-1,8.558301135227389
+kappa,0.25,300,RL coach (trained on M1),0,8.875395479216852
+kappa,0.25,300,RL coach (trained on M1),1,9.143180172314558
+kappa,0.25,300,RL coach (trained on M1),2,8.819963213414868
+kappa,0.25,300,RL coach (trained on M1),3,8.823452039402286
+kappa,0.25,300,RL coach (trained on M1),4,9.136338939420838
+kappa,0.25,300,RL coach (trained on M1),5,8.936024344186933
+kappa,0.25,300,RL coach (trained on M1),6,9.216295056377108
+kappa,0.25,300,RL coach (trained on M1),7,8.970602936193918
+kappa,0.25,300,RL coach (trained on mix),0,9.405284147102115
+kappa,0.25,300,RL coach (trained on mix),1,8.99889659916128
+kappa,0.25,300,RL coach (trained on mix),2,9.174150198125044
+kappa,0.25,300,RL coach (trained on mix),3,9.34642256564163
+kappa,0.25,300,RL coach (trained on mix),4,8.945420165433415
+kappa,0.25,300,RL coach (trained on mix),5,9.077770244396639
+kappa,0.25,300,RL coach (trained on mix),6,8.981058898596586
+kappa,0.25,300,RL coach (trained on mix),7,9.048918817740086
+kappa,0.5,300,No help,-1,9.740434184410676
+kappa,0.5,300,Always help (0.9),-1,9.861252063124033
+kappa,0.5,300,Fading (once tuned),-1,8.817029619236404
+kappa,0.5,300,Assist-as-needed (once tuned),-1,8.80147786606935
+kappa,0.5,300,Oracle (re-tuned per cell),-1,7.211531349093303
+kappa,0.5,300,RL coach (trained on M1),0,7.313143283405746
+kappa,0.5,300,RL coach (trained on M1),1,7.6823623436067665
+kappa,0.5,300,RL coach (trained on M1),2,7.246221687593597
+kappa,0.5,300,RL coach (trained on M1),3,7.244364071906536
+kappa,0.5,300,RL coach (trained on M1),4,7.646503745456919
+kappa,0.5,300,RL coach (trained on M1),5,7.374003163227326
+kappa,0.5,300,RL coach (trained on M1),6,7.8244435518463
+kappa,0.5,300,RL coach (trained on M1),7,7.432813984157082
+kappa,0.5,300,RL coach (trained on mix),0,8.218846381488772
+kappa,0.5,300,RL coach (trained on mix),1,7.48995438003153
+kappa,0.5,300,RL coach (trained on mix),2,7.743067783928564
+kappa,0.5,300,RL coach (trained on mix),3,8.078486361152535
+kappa,0.5,300,RL coach (trained on mix),4,7.409154739378329
+kappa,0.5,300,RL coach (trained on mix),5,7.604275835613658
+kappa,0.5,300,RL coach (trained on mix),6,7.454723082574771
+kappa,0.5,300,RL coach (trained on mix),7,7.552799361691007
+kappa,1.0,300,No help,-1,9.445950152841796
+kappa,1.0,300,Always help (0.9),-1,9.859825891832388
+kappa,1.0,300,Fading (once tuned),-1,6.20291473925638
+kappa,1.0,300,Assist-as-needed (once tuned),-1,6.5673881502468765
+kappa,1.0,300,Oracle (re-tuned per cell),-1,4.824718274149953
+kappa,1.0,300,RL coach (trained on M1),0,4.723105375903507
+kappa,1.0,300,RL coach (trained on M1),1,4.980381287431512
+kappa,1.0,300,RL coach (trained on M1),2,4.686198340909412
+kappa,1.0,300,RL coach (trained on M1),3,4.680990947148283
+kappa,1.0,300,RL coach (trained on M1),4,4.918155216129335
+kappa,1.0,300,RL coach (trained on M1),5,4.752485069921536
+kappa,1.0,300,RL coach (trained on M1),6,5.123546095502474
+kappa,1.0,300,RL coach (trained on M1),7,4.802650436688462
+kappa,1.0,300,RL coach (trained on mix),0,5.449269247683071
+kappa,1.0,300,RL coach (trained on mix),1,4.841148658206079
+kappa,1.0,300,RL coach (trained on mix),2,5.016306913557667
+kappa,1.0,300,RL coach (trained on mix),3,5.317033598491701
+kappa,1.0,300,RL coach (trained on mix),4,4.787430131047013
+kappa,1.0,300,RL coach (trained on mix),5,4.923199924197601
+kappa,1.0,300,RL coach (trained on mix),6,4.825434816842664
+kappa,1.0,300,RL coach (trained on mix),7,4.885711016119837
+kappa,2.0,300,No help,-1,7.8007264715386615
+kappa,2.0,300,Always help (0.9),-1,9.856984594930033
+kappa,2.0,300,Fading (once tuned),-1,3.6501249344253135
+kappa,2.0,300,Assist-as-needed (once tuned),-1,3.9410723829608765
+kappa,2.0,300,Oracle (re-tuned per cell),-1,3.500716164781263
+kappa,2.0,300,RL coach (trained on M1),0,3.263436603160031
+kappa,2.0,300,RL coach (trained on M1),1,3.2974032385450878
+kappa,2.0,300,RL coach (trained on M1),2,3.2626587988595843
+kappa,2.0,300,RL coach (trained on M1),3,3.2612170165414915
+kappa,2.0,300,RL coach (trained on M1),4,3.287519337900408
+kappa,2.0,300,RL coach (trained on M1),5,3.2667948390301933
+kappa,2.0,300,RL coach (trained on M1),6,3.332985141676815
+kappa,2.0,300,RL coach (trained on M1),7,3.272035917279454
+kappa,2.0,300,RL coach (trained on mix),0,3.3653807624949854
+kappa,2.0,300,RL coach (trained on mix),1,3.267163657046959
+kappa,2.0,300,RL coach (trained on mix),2,3.292469675034418
+kappa,2.0,300,RL coach (trained on mix),3,3.3513109508466314
+kappa,2.0,300,RL coach (trained on mix),4,3.265316088082315
+kappa,2.0,300,RL coach (trained on mix),5,3.279320188865759
+kappa,2.0,300,RL coach (trained on mix),6,3.276709173004481
+kappa,2.0,300,RL coach (trained on mix),7,3.274240356643695
+kappa,4.0,300,No help,-1,4.251935880253934
+kappa,4.0,300,Always help (0.9),-1,9.851342199292356
+kappa,4.0,300,Fading (once tuned),-1,3.111333465864565
+kappa,4.0,300,Assist-as-needed (once tuned),-1,3.113766514967059
+kappa,4.0,300,Oracle (re-tuned per cell),-1,3.1117429488503103
+kappa,4.0,300,RL coach (trained on M1),0,2.9681849190433787
+kappa,4.0,300,RL coach (trained on M1),1,2.971671665418968
+kappa,4.0,300,RL coach (trained on M1),2,2.9693716656406846
+kappa,4.0,300,RL coach (trained on M1),3,2.967656121518979
+kappa,4.0,300,RL coach (trained on M1),4,2.9821531406082546
+kappa,4.0,300,RL coach (trained on M1),5,2.9716489230075
+kappa,4.0,300,RL coach (trained on M1),6,2.9886425437346533
+kappa,4.0,300,RL coach (trained on M1),7,2.967281196552817
+kappa,4.0,300,RL coach (trained on mix),0,2.977591774167346
+kappa,4.0,300,RL coach (trained on mix),1,2.9642855241899544
+kappa,4.0,300,RL coach (trained on mix),2,2.9710825579257256
+kappa,4.0,300,RL coach (trained on mix),3,2.987225105117666
+kappa,4.0,300,RL coach (trained on mix),4,2.965503472187572
+kappa,4.0,300,RL coach (trained on mix),5,2.96588091559469
+kappa,4.0,300,RL coach (trained on mix),6,2.9702134804447238
+kappa,4.0,300,RL coach (trained on mix),7,2.963950038848864

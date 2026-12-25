@@ -25,6 +25,10 @@ Always helping looks best during practice and is worst a week later. The learned
 
 It is simulation only. The learner models are my assumptions, not data from people. There are 8 training seeds (3 for leave-one-out) and no formal significance tests. I have not done a full literature review, so I do not claim novelty. I would treat this as a testbed for the failure modes, not a finished result.
 
+## Related work
+
+A first literature check (see `LITERATURE.md`) found prior work on each piece: RL assist-as-needed (AR3n, arXiv 2303.00085), delay-aware teleoperation with learned estimators (arXiv 2605.15480), and runtime shields over delayed links (arXiv 2302.09182). This project is a small testbed with measured trade-offs and negative results, not a new state-of-the-art method. The classical motor-learning literature behind the assistance idea has not yet been reviewed here.
+
 ## Where it goes next (planned, not built)
 
 Stage 2 (link, estimator, basic shield) is built in `netlink.py`. Still to do: put the learned coach inside the lossy-link loop, a shield with a real safety bound, and check embedded feasibility such as fixed-point arithmetic and sampling-rate budget on a microcontroller-class timing model.
@@ -61,6 +65,7 @@ Stage 2 (link, estimator, basic shield) is built in `netlink.py`. Still to do: p
 - Stage 3: coaches trained on plain delay, tested unchanged on lossy-link tables, kept beating assist-as-needed (by 8% to 10% on the lossy links) and the held-out-model gap stayed. The receiver (Kalman against hold) changed error more than the choice of coach.
 - Stage 4 (shield): a bounded shield (fading prediction plus a command slew limit) removed joint-speed lurches in every tested case, at a cost in tracking error. Without any shield the Kalman receiver lurched in two thirds of runs even with no blackout. See `REPORT.md`.
 - Stage 5 (embedded): the Kalman receiver in 32-bit fixed-point matched the float filter's closed-loop error from 14 fractional bits up, took 15 multiplies and 2 divides per packet, and an estimated (not measured) 1 microsecond at 240 MHz. See `fig4_fixed_point.png`.
+- Stage 6 (robustness): the coach tolerates a 16-fold change in a learner's learning rate (within 6% of the oracle), but breaks where help itself teaches (alpha above about 0.75), because the best rule there becomes "always help". See `fig5_robustness.png`.
 - Simulation only. The learner constants are assumptions, 8 seeds (3 for leave-one-out), no significance tests. See `REPORT.md` for the full limitations.
 
 ## ROS 2 version
@@ -92,6 +97,7 @@ Stage 2 (link, estimator, basic shield) is built in `netlink.py`. Still to do: p
 | `ros2_ws/` | ROS 2 package: nodes, launch file, URDF, ROS-free core and self-test |
 | `demo_link.py` | Side-by-side blackout demo; writes `demo_link.gif`, `demo_link.mp4` |
 | `fixedpoint.py` | Stage 5: Kalman receiver in fixed-point integers vs float; word-length sweep; op counts; writes `fixedpoint_results.csv`, `fig4_fixed_point.png` |
+| `robust.py`, `plot_robust.py` | Stage 6: robustness curves over a mechanism dial and learning-rate drift; writes `robust_results.csv`, `fig5_robustness.png` |
 | `plots.py` | Draws `fig1_week_later_error.png`, `fig2_transfer.png`, `transfer_summary.csv` |
 
 ## Run

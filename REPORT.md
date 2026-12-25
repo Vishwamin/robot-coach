@@ -159,3 +159,18 @@ A 32-bit microcontroller without a floating-point unit runs integer maths, so I 
 - Rough time estimate, using ASSUMED costs of 10 cycles per 64-bit multiply and 60 per divide: about 270 cycles for an update, about 1.1 microseconds at 240 MHz, far below a 10 ms tick. This is an estimate, not a measurement; the costs depend on the chip and compiler.
 
 Limits: one operator setting and link; the filter's tuning constants are the ones from stage 2; no code was run on a microcontroller; the integer code is Python, not C.
+
+## Stage 6: robustness curves (robust.py, plot_robust.py)
+
+The stage-1 failure on M4 was a single yes-or-no result. To see where it starts, I tested the existing coaches (trained on M1 to M3 at 100 ms, not retrained) on a dial of learners. Figure: `fig5_robustness.png`; data: `robust_results.csv`; 600 learners per cell, 8 coach seeds, tested at 100 and 300 ms.
+
+**A. Mechanism dial alpha.** Learners are M2 at alpha 0 and the held-out M4 at alpha 1 (watching the robot teaches as well), and beyond 1 an even stronger demonstration effect.
+- The coach stays below the once-tuned assist-as-needed and fading rules at every alpha tested: 5 to 6% below assist-as-needed at 100 ms, and 13 to 26% below at 300 ms.
+- Against the oracle it is close up to alpha 0.75 (within about 4% at 100 ms and 5% at 300 ms), then falls away: 29% worse at alpha 1 and 114% worse at 1.5 (100 ms), because from about alpha 0.75 the best simple rule becomes "always help", which the coach never chooses.
+- Across the 8 coach seeds the spread was small (for example 3.92 to 3.99 cm at alpha 1, 100 ms), so the trend is not a seed artefact.
+
+**B. Parameter drift kappa** (M2, learning rate multiplied by 0.25 to 4, same mechanism): the coach stayed within 5% of the oracle at 100 ms and 6% at 300 ms across the whole range, and below assist-as-needed except at 4 times the learning rate at 100 ms, where it was 2% worse (2.68 against 2.62 cm).
+
+**Reading it:** a coach trained on M1 to M3 tolerates quite large changes in the numbers of a learner (a 16-fold range of learning rate) but not a change in mechanism where help itself teaches. The break point is where "help more" becomes the right answer and a policy trained only on worlds where heavy help is harmful has no reason to choose it. This is an explanation consistent with the curve, not a tested cause.
+
+Limits: the alpha family is one interpolation I chose, built so that its ends are M2 and M4 exactly; the learner constants are assumptions; the oracle is a family of simple rules; no significance tests; 100 and 300 ms only.
