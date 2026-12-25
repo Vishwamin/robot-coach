@@ -138,3 +138,24 @@ Design note: I first set the slew limit to 2 rad/s, which was above the lurch th
 - At a 1000 ms blackout no strategy or shield kept the hand near the path. A shield bounds speed, not task success.
 
 Limits: the guarantee is on commanded speed in this linear plant model, not a verified safety proof; one operator setting and one seed set; thresholds are my choices; the slew limit was changed after a first run. Data: `shield_results.csv`.
+
+## Stage 5: the Kalman receiver in fixed-point arithmetic (fixedpoint.py)
+
+A 32-bit microcontroller without a floating-point unit runs integer maths, so I re-implemented the receiver's Kalman filter in Q-format integers (F fractional bits, 64-bit products shifted back down, divisions in integers) and compared it with the floating-point filter on identical packet streams: 40 runs, 10% bursty loss, 50 ms jitter. Figure: `fig4_fixed_point.png`. Data: `fixedpoint_results.csv`.
+
+| F (fractional bits) | RMS command difference from float | Worst-case difference | Mean path error (float 1.277 cm) |
+|---|---|---|---|
+| 10 | 2.7e-2 rad | 2.1e-1 rad | 1.408 cm |
+| 12 | 8.4e-3 rad | 8.3e-2 rad | 1.297 cm |
+| 16 | 4.1e-3 rad | 2.7e-2 rad | 1.278 cm |
+| 20 | 3.3e-4 rad | 1.7e-3 rad | 1.277 cm |
+| 24 | 1.5e-5 rad | 1.3e-4 rad | 1.277 cm |
+
+- At 14 or more fractional bits the closed-loop path error equals the float filter's to three decimals. At 10 bits it is 10% worse, so there is a real word-length threshold.
+- The command itself matches the float filter more closely as bits are added, falling about 4 times for every 2 bits. For the command to agree within 0.001 rad on average, about 20 fractional bits are needed; for tracking alone, 14 to 16 are enough because the arm's plant smooths the command.
+- The RMS difference rose slightly between 12 and 14 bits (8.4e-3 to 1.1e-2). I did not investigate it; it may come from rounding of the small process-noise constant, which is only about 0.08 of a least-significant bit at F=12.
+- Stored states fit in int32 at every F tested, and products fit in int64. I did not check the intermediate sums in the covariance prediction; they can exceed 32 bits (the packet gap enters squared), so those must be kept in 64-bit.
+- One packet update costs 15 multiplies and 2 divides, plus 2 multiplies per joint each tick for the output. State is about a dozen 32-bit words (about 50 bytes).
+- Rough time estimate, using ASSUMED costs of 10 cycles per 64-bit multiply and 60 per divide: about 270 cycles for an update, about 1.1 microseconds at 240 MHz, far below a 10 ms tick. This is an estimate, not a measurement; the costs depend on the chip and compiler.
+
+Limits: one operator setting and link; the filter's tuning constants are the ones from stage 2; no code was run on a microcontroller; the integer code is Python, not C.

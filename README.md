@@ -39,6 +39,12 @@ Stage 2 (link, estimator, basic shield) is built in `netlink.py`. Still to do: p
 
 *Same operator, same lossy link (100 ms delay, 10% bursty loss, 50 ms jitter), one 0.6 s blackout (shaded). Left: hold the last packet, no shield. When packets resume the arm lurches at 4.2 rad/s. Right: Kalman receiver with the bounded shield, capped at 1.2 rad/s. In this single run the shielded arm's RMS error is slightly higher (3.2 against 3.0 cm), so the shield buys smoothness, not accuracy. The statistics over 200 runs per case are in `REPORT.md` (stage 4). Reproduce with `python3 demo_link.py`.*
 
+## ROS 2 run in RViz
+
+![ROS 2 run: hold with no shield against Kalman receiver with bounded shield](media/ros2_compare.gif)
+
+*Two real ROS 2 Humble runs, same link settings (10% bursty loss, 50 ms jitter, a 0.6 s blackout every 4 s lap), recorded separately and placed side by side. The two panels are not time-aligned, so they show different points of the lap. This clip shows that the node graph runs; it is not a measurement. Lap error numbers come from the node logs.*
+
 ## Headline results
 
 ![Week-later unaided error by policy and delay](fig1_week_later_error.png)
@@ -54,6 +60,7 @@ Stage 2 (link, estimator, basic shield) is built in `netlink.py`. Still to do: p
 - Stage 2 (network link): a Kalman receiver on the packet stream kept error lowest under jitter and bursty loss, and was the most robust to a 600 ms blackout. A simple stop-shield helped naive extrapolation but hurt the Kalman receiver. See `fig3_network_link.png`.
 - Stage 3: coaches trained on plain delay, tested unchanged on lossy-link tables, kept beating assist-as-needed (by 8% to 10% on the lossy links) and the held-out-model gap stayed. The receiver (Kalman against hold) changed error more than the choice of coach.
 - Stage 4 (shield): a bounded shield (fading prediction plus a command slew limit) removed joint-speed lurches in every tested case, at a cost in tracking error. Without any shield the Kalman receiver lurched in two thirds of runs even with no blackout. See `REPORT.md`.
+- Stage 5 (embedded): the Kalman receiver in 32-bit fixed-point matched the float filter's closed-loop error from 14 fractional bits up, took 15 multiplies and 2 divides per packet, and an estimated (not measured) 1 microsecond at 240 MHz. See `fig4_fixed_point.png`.
 - Simulation only. The learner constants are assumptions, 8 seeds (3 for leave-one-out), no significance tests. See `REPORT.md` for the full limitations.
 
 ## ROS 2 version
@@ -84,6 +91,7 @@ Stage 2 (link, estimator, basic shield) is built in `netlink.py`. Still to do: p
 | `shield.py` | Stage 4: none vs stop vs bounded shield under blackouts; writes `shield_results.csv` |
 | `ros2_ws/` | ROS 2 package: nodes, launch file, URDF, ROS-free core and self-test |
 | `demo_link.py` | Side-by-side blackout demo; writes `demo_link.gif`, `demo_link.mp4` |
+| `fixedpoint.py` | Stage 5: Kalman receiver in fixed-point integers vs float; word-length sweep; op counts; writes `fixedpoint_results.csv`, `fig4_fixed_point.png` |
 | `plots.py` | Draws `fig1_week_later_error.png`, `fig2_transfer.png`, `transfer_summary.csv` |
 
 ## Run

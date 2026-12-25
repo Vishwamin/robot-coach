@@ -51,11 +51,11 @@ class OperatorNode(Node):
 class LinkNode(Node):
     def __init__(self):
         super().__init__("link")
-        for k, v in dict(base_ms=100.0, jitter_ms=50.0, loss=0.1, burst=True, seed=2, blackout_start_s=-1.0, blackout_len_s=0.0).items():
+        for k, v in dict(base_ms=100.0, jitter_ms=50.0, loss=0.1, burst=True, seed=2, blackout_start_s=-1.0, blackout_len_s=0.0, blackout_period_s=0.0).items():
             self.declare_parameter(k, v)
         g = lambda k: self.get_parameter(k).value
         self.lk = C.LinkEmulator(g("base_ms"), g("jitter_ms"), g("loss"), bool(g("burst")), np.random.default_rng(int(g("seed"))))
-        self.bo = (g("blackout_start_s"), g("blackout_len_s"))
+        self.bo = (g("blackout_start_s"), g("blackout_len_s"), g("blackout_period_s"))
         self.heap, self.cnt, self.t0, self.dropped, self.sent = [], 0, None, 0, 0
         self.pub = self.create_publisher(Float64MultiArray, "cmd_rx", 10)
         self.create_subscription(Float64MultiArray, "cmd_raw", self.on_raw, 100)
@@ -69,7 +69,8 @@ class LinkNode(Node):
         self.sent += 1
         d = self.lk.packet()
         rel = now - self.t0
-        if self.bo[0] >= 0 and self.bo[0] <= rel < self.bo[0] + self.bo[1]:
+        r = rel % self.bo[2] if self.bo[2] > 0 else rel          # period > 0 repeats the blackout every period
+        if self.bo[0] >= 0 and self.bo[0] <= r < self.bo[0] + self.bo[1]:
             d = None
         if d is None:
             self.dropped += 1
