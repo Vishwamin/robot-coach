@@ -16,7 +16,7 @@ Everything is simulation: the learner models are my assumptions, there are no hu
 | # | Finding | Evidence |
 |---|---|---|
 | 1 | Low error in practice is not learning. "Always help" gave 0.82 cm in practice but 8.08 cm unaided a week later, against 5.23 cm with no help (learner model M1, 100 ms). | `fig1_week_later_error.png` |
-| 2 | The coach trained on M1 had 14.8% lower week-later error than a once-tuned assist-as-needed rule on M1 to M3 (25% lower at 300 to 400 ms), and matched, but did not beat, an oracle rule re-tuned on the test cell. | `REPORT.md`, `fig2_transfer.png` |
+| 2 | The coach trained on M1 had 14.8% lower week-later error than a once-tuned assist-as-needed rule on M1 to M3 (averaged over delays; 5% lower at 100 ms and 26% lower at 300 ms, 95% intervals under 1 point over learners), and stayed within a few percent of an oracle rule re-tuned on the test cell. Coach training seeds vary more than the intervals show. | `REPORT.md`, `fig2_transfer.png` |
 | 3 | On a held-out learner model where help itself teaches (M4) the coach was about 30% worse than the oracle. Mixed training did not fix it. Giving the coach unaided probe trials did not fix it either (probe-aware 4.91 cm, probe-blind 4.80 cm, oracle 3.46 cm). | `REPORT.md` follow-up |
 | 4 | Robustness curve: the coach stayed within about 6% of the oracle across a 16-fold change in a learner's learning rate, but broke when the demonstration effect passed about 0.75 of M4's, where the best rule becomes "always help". | `fig5_robustness.png` |
 | 5 | Receiver: a Kalman filter on the packet stream had the lowest error under jitter and bursty loss, and was the most robust to a 600 ms blackout (3% of runs went over 10 cm off the path, against 12% for hold and 46% for straight-line extrapolation). | `fig3_network_link.png` |
@@ -60,6 +60,7 @@ A first check (`LITERATURE.md`) found prior work on each piece: RL assist-as-nee
 | `robust.py`, `plot_robust.py` | Robustness curves |
 | `ros2_ws/` | ROS 2 package (nodes, launch, URDF, RViz config), ROS-free core and self-test; see `ros2_ws/README_ROS2.md` |
 | `demo_link.py`, `watch.py`, `viewer.html` | Demos: blackout comparison, three-panel help animation, interactive sliders |
+| `stats.py` | Paired bootstrap confidence intervals for the coach and link comparisons; writes `stats_coach.csv`, `stats_link.csv` |
 | `REPORT.md`, `LITERATURE.md` | Full results with limitations; related work |
 
 ## Run

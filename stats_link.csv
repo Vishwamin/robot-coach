@@ -1,0 +1,13 @@
+comparison,metric,kind,a_mean,b_mean,diff,ci_lo,ci_hi
+"[bursty loss 20%, jitter 50] Kalman minus hold",rms,mean,1.3064431861926582,1.641824144530084,-0.33538095833742565,-0.34929860189731715,-0.32147752602910035
+"[bursty loss 20%, jitter 50] Kalman minus extrapolation",rms,mean,1.3064431861926582,2.0912223965269185,-0.7847792103342599,-0.8067199806110879,-0.7635006638748655
+"[bursty loss 20%, jitter 50] Kalman minus hold",peak_cm,rate,0.0,0.0,0.0,0.0,0.0
+"[bursty loss 20%, jitter 50] Kalman minus extrapolation",peak_cm,rate,0.0,0.078,-7.8,-9.4025,-6.1
+"[bursty loss 20%, jitter 50] Kalman bounded shield minus no shield",rms,mean,1.4015119938496232,1.3064431861926582,0.09506880765696504,0.08754862201170809,0.10258665696233546
+"[bursty loss 20%, jitter 50] Kalman bounded shield minus no shield",vpk,rate,0.0,0.79,-79.0,-81.5,-76.5
+"[blackout 600 ms, loss 5%] Kalman minus hold",rms,mean,1.9105882109134669,2.7629786362766833,-0.8523904253632161,-0.880905823998163,-0.8239950512538856
+"[blackout 600 ms, loss 5%] Kalman minus extrapolation",rms,mean,1.9105882109134669,3.365769409238743,-1.4551811983252763,-1.5286665531412078,-1.3816030267834112
+"[blackout 600 ms, loss 5%] Kalman minus hold",peak_cm,rate,0.073,0.16,-8.700000000000001,-11.299999999999999,-6.100000000000001
+"[blackout 600 ms, loss 5%] Kalman minus extrapolation",peak_cm,rate,0.073,0.48,-40.699999999999996,-44.0,-37.4
+"[blackout 600 ms, loss 5%] Kalman bounded shield minus no shield",rms,mean,3.10356812276236,1.9105882109134669,1.1929799118488935,1.166008066237919,1.2185007936631456
+"[blackout 600 ms, loss 5%] Kalman bounded shield minus no shield",vpk,rate,0.0,0.961,-96.1,-97.2,-94.8

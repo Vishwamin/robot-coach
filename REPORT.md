@@ -174,3 +174,36 @@ The stage-1 failure on M4 was a single yes-or-no result. To see where it starts,
 **Reading it:** a coach trained on M1 to M3 tolerates quite large changes in the numbers of a learner (a 16-fold range of learning rate) but not a change in mechanism where help itself teaches. The break point is where "help more" becomes the right answer and a policy trained only on worlds where heavy help is harmful has no reason to choose it. This is an explanation consistent with the curve, not a tested cause.
 
 Limits: the alpha family is one interpolation I chose, built so that its ends are M2 and M4 exactly; the learner constants are assumptions; the oracle is a family of simple rules; no significance tests; 100 and 300 ms only.
+
+## Stage 7: confidence intervals (stats.py)
+
+Paired bootstrap, 95%, 4000 resamples. Part 1 uses fresh learner populations (800 per model, seeds not used before), paired by learner. Part 2 uses fresh link and noise seeds, 1000 runs, paired by run. Files: `stats_coach.csv`, `stats_link.csv`.
+
+**What these intervals cover and what they do not.** They show how much the result moves when a different set of learners or runs is drawn, with the same 8 trained coaches. They do not cover coach training seeds, and they do not cover my modelling assumptions. The coach seeds vary much more: at 300 ms on M1 to M3 the 8 M1-trained coaches had mean errors from 5.21 to 5.69 cm (about 9% apart); at 100 ms the spread was 3.65 to 3.67 cm.
+
+**Coach against baselines (M1-trained coach, percent difference in week-later error; negative means the coach is lower):**
+
+| Learners | Delay | vs assist-as-needed | vs fading | vs oracle |
+|---|---|---|---|---|
+| M1 to M3 pooled | 100 ms | -5.0% [-5.1, -4.8] | -3.6% [-3.7, -3.5] | -3.4% [-3.5, -3.3] |
+| M1 to M3 pooled | 300 ms | -25.7% [-26.2, -25.2] | -21.1% [-21.6, -20.7] | +0.1% [-0.1, 0.4] |
+| M4 held out | 100 ms | -5.6% [-5.9, -5.2] | -1.5% [-1.6, -1.3] | +28.8% [27.4, 30.1] |
+| M4 held out | 300 ms | -17.7% [-18.1, -17.3] | -13.9% [-14.3, -13.5] | +28.8% [28.4, 29.3] |
+
+- The earlier "14.8% lower than assist-as-needed" is an average over all five delays. At 100 ms alone the gap is 5%, and at 300 ms it is 26%, so it grows with delay.
+- Against the oracle the coach was 3.4% lower at 100 ms and level at 300 ms. The oracle is picked among simple rules on the test learners themselves, so it is not a fair rival, and the wording should be "within a few percent", not "beats".
+- The M4 gap to the oracle (+29%) is stable across both delays and its interval is far from zero. The coach still beats the once-tuned rules on M4.
+
+**Link receivers and shield (1000 runs per cell; mean RMS error in cm, and rates of runs over 10 cm off the path or above the lurch speed):**
+
+| Scenario | Comparison | Result |
+|---|---|---|
+| Bursty loss 20%, jitter 50 ms | Kalman minus hold, RMS | -0.34 cm [-0.35, -0.32] (1.31 against 1.64) |
+| Bursty loss 20%, jitter 50 ms | Kalman minus extrapolation, RMS | -0.78 cm [-0.81, -0.76] |
+| Blackout 600 ms, loss 5% | Kalman minus hold, RMS | -0.85 cm [-0.88, -0.82] |
+| Blackout 600 ms, loss 5% | Runs over 10 cm: Kalman 7% against hold 16% | -8.7 points [-11.3, -6.1] |
+| Blackout 600 ms, loss 5% | Runs over 10 cm: Kalman 7% against extrapolation 48% | -40.7 points [-44.0, -37.4] |
+| Bursty loss 20% | Bounded shield minus none: lurch runs | 79% to 0% (-79 points [-81.5, -76.5]); RMS cost +0.10 cm |
+| Blackout 600 ms | Bounded shield minus none: lurch runs | 96% to 0% (-96 points [-97.2, -94.8]); RMS cost +1.19 cm [1.17, 1.22] |
+
+Limits: these are intervals over runs for one fixed configuration of the link, operator and tuning, so the Kalman advantage is shown for this setting only, not for all links. Earlier I found hold tied with Kalman under the harshest link (100 ms jitter, 30% bursts); that case was not re-tested here.
